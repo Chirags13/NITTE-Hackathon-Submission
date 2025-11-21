@@ -1,95 +1,136 @@
 [
   {
-    "id": "d2adc8a2",
-    "domain": "Work & Time",
-    "story_text": "Person A can complete a work in 17 days. Person B can complete the same work in 39 days. If they work together, in how many days will the work be completed?",
-    "options": {
-      "A": "663/56 days",
-      "B": "56 days",
-      "C": "28 days",
-      "D": "56/663 days"
-    },
-    "correct_option": "A",
-    "canonical_solution": "663/56 days",
-    "generation_metadata": {
-      "template_used": "WT_001",
-      "variables_used": {
-        "timeA": 17,
-        "timeB": 39
+    "question": {
+      "id": "e17bfd47",
+      "domain": "Pipes & Cisterns",
+      "story_text": "Pipe A can fill a tank in 13 hours. Pipe B can empty the same tank in 11 hours. If both pipes are opened simultaneously, how much time will it take to fill the tank?",
+      "options": {
+        "A": "143/2 hours",
+        "B": "143/24 hours",
+        "C": "24/143 hours",
+        "D": "Cannot be filled"
       },
-      "method": "template"
+      "correct_option": "D",
+      "canonical_solution": "Pipe A's filling rate = 1/13 tank per hour.\nPipe B's emptying rate = 1/11 tank per hour.\nWhen both pipes are opened, the net rate of change in the tank's volume is the filling rate minus the emptying rate:\nNet Rate = (1/13) - (1/11) tank per hour.\nTo subtract these fractions, find a common denominator, which is 13 * 11 = 143.\nNet Rate = (1 * 11) / (13 * 11) - (1 * 13) / (11 * 13)\nNet Rate = 11/143 - 13/143\nNet Rate = (11 - 13) / 143\nNet Rate = -2/143 tank per hour.\nSince the net rate is negative, the tank is emptying faster than it is filling. Therefore, if the tank is empty or partially full, it will never be filled under these conditions. The correct answer is that the tank cannot be filled.",
+      "generation_metadata": {
+        "template_used": "PC_001_InletOutlet",
+        "variables_used": {
+          "timeA": 13,
+          "timeB": 11
+        },
+        "method": "template"
+      },
+      "difficulty": "hard",
+      "difficulty_reason": "The problem requires calculating individual rates (1/13 and 1/11), then combining them (1/13 - 1/11 = -2/143). The crucial step that elevates its difficulty to 'hard' is the interpretation of the negative net rate. Students must understand that a negative net rate means the tank is emptying faster than it's filling, and therefore, it can never be filled under these conditions. This requires multi-step reasoning, including fractional arithmetic and a critical conceptual interpretation of the result, which goes beyond a simple two-step calculation to arrive at a numerical answer."
     },
-    "difficulty": "medium",
-    "difficulty_reason": "The problem requires calculating individual work rates, combining them by adding fractions, and then taking the reciprocal to find the total time. This involves more than a single arithmetic step, specifically fraction addition and then an inversion, which counts as two distinct steps or combining two concepts (individual rates and combined rates)."
+    "solver_a": {
+      "equation_model": "(1/13)t - (1/11)t = 1",
+      "derivation": "Let 't' be the time in hours it takes to fill the tank when both pipes are open simultaneously.\n\nPipe A fills the tank in 13 hours, so its filling rate is 1/13 tank per hour.\nPipe B empties the tank in 11 hours, so its emptying rate is 1/11 tank per hour.\n\nWhen both pipes are open, the net rate of change in the tank's volume is the filling rate minus the emptying rate:\nNet Rate = (Rate of Pipe A) - (Rate of Pipe B)\nNet Rate = (1/13) - (1/11)\n\nTo combine these fractions, find a common denominator, which is 13 * 11 = 143.\nNet Rate = (1 * 11) / (13 * 11) - (1 * 13) / (11 * 13)\nNet Rate = 11/143 - 13/143\nNet Rate = (11 - 13) / 143\nNet Rate = -2/143 tank per hour.\n\nThe equation to find the time 't' to fill the tank is:\n(Net Rate) * t = 1 (representing one full tank)\n(-2/143)t = 1\n\nNow, solve for 't':\nt = 1 / (-2/143)\nt = -143/2 hours\n\nA negative value for 't' indicates that the tank will never be filled under these conditions. The negative sign implies that the tank is emptying rather than filling. Since Pipe B empties the tank faster than Pipe A fills it (1/11 > 1/13), the net effect is that the tank will continuously empty. Therefore, it is impossible for the tank to be filled if it starts empty or partially full.",
+      "answer": "Cannot be filled",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Logical Elimination by Rate Comparison",
+      "steps": "1. Identify the filling rate of Pipe A: Pipe A fills 1/13 of the tank per hour.\n2. Identify the emptying rate of Pipe B: Pipe B empties 1/11 of the tank per hour.\n3. Compare the two rates. To compare 1/13 and 1/11, we can observe that for two fractions with the same numerator (1), the fraction with the smaller denominator is larger. Thus, 1/11 > 1/13.\n4. Conclude the net effect: Since the emptying rate (1/11) is greater than the filling rate (1/13), the tank will empty faster than it fills when both pipes are open simultaneously. This means that if the tank starts empty, it will never get filled under these conditions.\n5. Evaluate the given options. Options suggesting a positive time (143/2 hours, 143/24 hours, 24/143 hours) imply that the tank can be filled. Our conclusion, however, is that it cannot be filled. Therefore, these options can be logically eliminated.\n6. The only option consistent with our conclusion is that the tank cannot be filled.",
+      "answer": "Cannot be filled",
+      "confidence": 1.0
+    },
+    "difficulty": "hard",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "All three answers (generator_answer, solver_A_answer, and solver_B_answer) are identical, each stating 'Cannot be filled'."
+    }
   },
   {
-    "id": "9ea968f8",
-    "domain": "Profit, Loss & Discount",
-    "story_text": "A shopkeeper buys an item for Rs. 880.62. He sells it at a profit of 6.26%. What is the selling price of the item?",
-    "options": {
-      "A": "Rs. 935.79",
-      "B": "Rs. 825.84",
-      "C": "Rs. 880.62",
-      "D": "Rs. 935.89"
-    },
-    "correct_option": "A",
-    "canonical_solution": "Cost Price = Rs. 880.62\nProfit Percent = 6.26%\nSelling Price = Cost Price * (1 + Profit Percent / 100)\nSelling Price = 880.62 * (1 + 6.26 / 100)\nSelling Price = 880.62 * (1 + 0.0626)\nSelling Price = 880.62 * 1.0626\nSelling Price = 935.790972\nRounding to two decimal places, the Selling Price is Rs. 935.79.",
-    "generation_metadata": {
-      "template_used": "PLD_001",
-      "variables_used": {
-        "cost_price": 880.62,
-        "profit_percent": 6.26
+    "question": {
+      "id": "1baf7610",
+      "domain": "Profit, Loss & Discount",
+      "story_text": "A bicycle was bought for $533.91. It was sold for $331.91. Calculate the profit or loss percentage.",
+      "options": {
+        "A": "37.84% Loss",
+        "B": "37.84% Profit",
+        "C": "61.12% Loss",
+        "D": "40.00% Profit"
       },
-      "method": "template"
-    },
-    "difficulty": "easy",
-    "difficulty_reason": "The question requires the application of a single formula to calculate the selling price given the cost price and profit percentage (SP = CP * (1 + P%/100)). This directly fits the definition of 'easy' as a 'single formula' step."
-  },
-  {
-    "id": "b7f0c1e8",
-    "domain": "Work & Time",
-    "story_text": "Person A can complete a certain task in 12 days. Person B can complete the same task in 18 days. If they work together, in how many days will they complete the task?",
-    "options": {
-      "A": "7.2 days",
-      "B": "15 days",
-      "C": "30 days",
-      "D": "10.8 days"
-    },
-    "correct_option": "A",
-    "canonical_solution": "Let Person A's time to complete the work be $T_A = 12$ days. Let Person B's time to complete the work be $T_B = 18$ days. \n\nPerson A's work rate = $1/T_A = 1/12$ of the work per day. \nPerson B's work rate = $1/T_B = 1/18$ of the work per day. \n\nWhen they work together, their combined work rate is the sum of their individual work rates: \nCombined Work Rate = $1/12 + 1/18$ \nTo add these fractions, find a common denominator, which is 36. \n$1/12 = 3/36$ \n$1/18 = 2/36$ \n\nCombined Work Rate = $3/36 + 2/36 = 5/36$ of the work per day. \n\nThe total time taken to complete the work together is the reciprocal of their combined work rate: \nTotal Time = $1 / (5/36) = 36/5$ days. \n\n$36/5 = 7.2$ days. \n\nAlternatively, using the formula for two people working together: \nTime together = $(T_A \\times T_B) / (T_A + T_B)$ \nTime together = $(12 \\times 18) / (12 + 18)$ \nTime together = $216 / 30$ \nTime together = $7.2$ days.",
-    "generation_metadata": {
-      "template_used": "WT_001",
-      "variables_used": {
-        "timeA": 12,
-        "timeB": 18
+      "correct_option": "A",
+      "canonical_solution": "Cost Price (CP) = $533.91, Selling Price (SP) = $331.91. Since SP < CP, there is a loss. Loss = CP - SP = $533.91 - $331.91 = $202.00. Loss Percentage = (Loss / CP) * 100 = ($202.00 / $533.91) * 100 = 37.8397...% \u2248 37.84% Loss.",
+      "generation_metadata": {
+        "template_used": "PLD_001_BasicProfitLoss",
+        "variables_used": {
+          "item": "a bicycle",
+          "cost_price": 533.91,
+          "selling_price": 331.91
+        },
+        "method": "template"
       },
-      "method": "template"
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires two distinct steps: first, calculating the absolute loss (subtraction), and second, calculating the loss percentage using the formula (loss / cost price * 100). This fits the '2 steps' definition of a medium difficulty question."
+    },
+    "solver_a": {
+      "equation_model": "Let CP be the Cost Price and SP be the Selling Price.\nIf SP < CP, there is a Loss. Loss = CP - SP.\nLoss Percentage = (Loss / CP) * 100",
+      "derivation": "1. Identify the given values:\n   Cost Price (CP) = $533.91\n   Selling Price (SP) = $331.91\n\n2. Compare CP and SP to determine if there's a profit or loss:\n   Since $331.91 (SP) < $533.91 (CP), there is a loss.\n\n3. Calculate the amount of Loss:\n   Loss = CP - SP\n   Loss = $533.91 - $331.91\n   Loss = $202.00\n\n4. Calculate the Loss Percentage:\n   Loss Percentage = (Loss / CP) * 100\n   Loss Percentage = ($202.00 / $533.91) * 100\n   Loss Percentage = 0.378397194... * 100\n   Loss Percentage = 37.8397194...%\n\n5. Round the Loss Percentage to two decimal places:\n   Loss Percentage \\approx 37.84%",
+      "answer": "37.84% Loss",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Reverse reasoning and elimination logic",
+      "steps": "1. First, determine if the transaction resulted in a profit or a loss. The bicycle was bought for $533.91 (Cost Price) and sold for $331.91 (Selling Price). Since the Selling Price is less than the Cost Price ($331.91 < $533.91), there was a loss.\n2. Use this information to eliminate options that indicate a profit. This eliminates '37.84% Profit' and '40.00% Profit', leaving '37.84% Loss' and '61.12% Loss'.\n3. Next, use reverse reasoning (plug-in verification) for the remaining loss options.\n   - Test '37.84% Loss': If there was a 37.84% loss, the selling price would be (100% - 37.84%) = 62.16% of the cost price. Calculate 62.16% of $533.91: 0.6216 * 533.91 = $331.896696. This is approximately $331.90, which is very close to the given selling price of $331.91. The slight difference is due to rounding of the percentage.\n   - Test '61.12% Loss': If there was a 61.12% loss, the selling price would be (100% - 61.12%) = 38.88% of the cost price. Calculate 38.88% of $533.91: 0.3888 * 533.91 = $207.56. This is significantly different from the actual selling price of $331.91.\n4. Based on the reverse calculation, a 37.84% loss accurately reflects the selling price.",
+      "answer": "37.84% Loss",
+      "confidence": 1.0
     },
     "difficulty": "medium",
-    "difficulty_reason": "The problem requires multiple steps to solve. One common approach involves calculating the individual work rates (1/12 and 1/18), combining them by adding fractions (finding a common denominator and summing them), and then taking the reciprocal of the combined rate to find the total time. Alternatively, using the direct formula for two people working together, Time = (T_A * T_B) / (T_A + T_B), requires multiplication, addition, and division. Both methods involve more than a single formula or one arithmetic step, fitting the definition of 'medium' which requires 2 steps or combining 2 concepts."
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "All three answers (generator_answer, solver_A_answer, and solver_B_answer) are identical: '37.84% Loss'."
+    }
   },
   {
-    "id": "c3a41002",
-    "domain": "Mixtures & Ratio",
-    "story_text": "A mixture contains milk and water in the ratio 3:5. If the total volume of the mixture is 88 liters, how much milk and water are there in the mixture?",
-    "options": {
-      "A": "33 liters of milk, 55 liters of water",
-      "B": "55 liters of milk, 33 liters of water",
-      "C": "40 liters of milk, 48 liters of water",
-      "D": "30 liters of milk, 58 liters of water"
-    },
-    "correct_option": "A",
-    "canonical_solution": "The ratio of milk to water is 3:5. The total number of parts in the ratio is 3 + 5 = 8 parts. The total volume of the mixture is 88 liters. Value of one part = Total volume / Total parts = 88 liters / 8 = 11 liters. Volume of milk = 3 parts * 11 liters/part = 33 liters. Volume of water = 5 parts * 11 liters/part = 55 liters. So, there are 33 liters of milk and 55 liters of water in the mixture.",
-    "generation_metadata": {
-      "template_used": "MR_001",
-      "variables_used": {
-        "milk_ratio": 3,
-        "water_ratio": 5,
-        "total_volume": 88
+    "question": {
+      "id": "da4ee495",
+      "domain": "Profit, Loss & Discount",
+      "story_text": "a TV was bought for $162.24. It was sold for $739.22. Calculate the profit or loss percentage.",
+      "options": {
+        "A": "355.64% Profit",
+        "B": "78.05% Profit",
+        "C": "21.95% Loss",
+        "D": "455.64% Profit"
       },
-      "method": "template"
+      "correct_option": "A",
+      "canonical_solution": "Cost Price (CP) = $162.24\nSelling Price (SP) = $739.22\nSince SP > CP, there is a profit.\nProfit = SP - CP = $739.22 - $162.24 = $576.98\nProfit Percentage = (Profit / CP) * 100\nProfit Percentage = (576.98 / 162.24) * 100\nProfit Percentage \u2248 355.6398%\nRounded to two decimal places, the profit percentage is 355.64%.",
+      "generation_metadata": {
+        "template_used": "PLD_001_BasicProfitLoss",
+        "variables_used": {
+          "item": "a TV",
+          "cost_price": 162.24,
+          "selling_price": 739.22
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The question requires two distinct steps: first, calculating the absolute profit by subtracting the cost price from the selling price (SP - CP), and second, calculating the profit percentage by dividing the profit by the cost price and multiplying by 100 ((Profit / CP) * 100). This aligns with the definition of 'medium' difficulty, which requires 2 steps or combining 2 concepts."
+    },
+    "solver_a": {
+      "equation_model": "Profit_Percentage = ((Selling_Price - Cost_Price) / Cost_Price) * 100",
+      "derivation": "1. Identify the Cost Price (CP) and Selling Price (SP).\n   CP = $162.24\n   SP = $739.22\n\n2. Determine if there is a profit or loss by comparing SP and CP.\n   Since SP ($739.22) > CP ($162.24), there is a profit.\n\n3. Calculate the profit amount.\n   Profit = SP - CP\n   Profit = $739.22 - $162.24\n   Profit = $576.98\n\n4. Calculate the profit percentage.\n   Profit Percentage = (Profit / CP) * 100\n   Profit Percentage = ($576.98 / $162.24) * 100\n   Profit Percentage = 3.556398 * 100\n   Profit Percentage = 355.6398%\n\n5. Round the profit percentage to two decimal places.\n   Profit Percentage \u2248 355.64%",
+      "answer": "355.64% Profit",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Plug-in verification (reverse reasoning with options)",
+      "steps": "1. First, determine if the transaction resulted in a profit or loss. The selling price ($739.22) is greater than the cost price ($162.24), indicating a profit. This eliminates any options suggesting a loss.\n2. We will use the formula that relates selling price, cost price, and profit percentage: Selling Price (SP) = Cost Price (CP) * (1 + Profit Percentage / 100).\n3. We will take potential profit percentage options and plug them into this formula with the given Cost Price ($162.24) to see which one results in the given Selling Price ($739.22).\n4. Let's test a hypothetical option of 355.64% profit:\n   SP = 162.24 * (1 + 355.64 / 100)\n   SP = 162.24 * (1 + 3.5564)\n   SP = 162.24 * 4.5564\n   SP = 739.215536\n5. This calculated selling price ($739.215536) is extremely close to the actual selling price ($739.22), with the minor difference attributed to rounding in the percentage. This confirms that 355.64% profit is the correct profit percentage.",
+      "answer": "355.64% Profit",
+      "confidence": 1.0
     },
     "difficulty": "medium",
-    "difficulty_reason": "The problem requires combining two concepts: understanding ratios as parts and applying proportionality to distribute a total quantity. It involves multiple arithmetic steps (summing ratio parts, dividing total volume by total parts, and multiplying individual ratio parts by the value per part), which makes it more than 'easy' (single formula or 1 arithmetic step). However, it does not require complex interpretation or multiple distinct concepts from different mathematical domains (e.g., algebra and geometry), nor particularly intricate multi-step reasoning that would classify it as 'hard'."
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both solver_A_answer and solver_B_answer are identical to the generator_answer: '355.64% Profit'."
+    }
   }
 ]
