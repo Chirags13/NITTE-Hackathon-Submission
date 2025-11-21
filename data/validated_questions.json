@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "id": "age_problem_001",
+    "domain": "Age",
+    "story_text": "Sarah is currently three times as old as her son, Ben. In 10 years, Sarah will be twice as old as Ben.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sarah: 40 years, Ben: 20 years"
+      },
+      {
+        "id": "B",
+        "text": "Sarah: 36 years, Ben: 12 years"
+      },
+      {
+        "id": "C",
+        "text": "Sarah: 30 years, Ben: 10 years"
+      },
+      {
+        "id": "D",
+        "text": "Sarah: 15 years, Ben: 5 years"
+      }
+    ],
+    "correct_option": "C",
+    "canonical_solution": {
+      "solution": "Sarah: 30 years, Ben: 10 years",
+      "solution_type": "text"
+    },
+    "generation_metadata": {
+      "difficulty": "Medium",
+      "topic": "Algebraic Equations",
+      "subtopic": "Age Word Problems"
+    }
+  },
+  {
+    "id": "mixture_prob_001",
+    "domain": "Mixture",
+    "story_text": "A chemist needs to create a 25% concentrated sulfuric acid solution. They have 5 liters of a 10% concentrated sulfuric acid solution and an unlimited supply of a 30% concentrated sulfuric acid solution. How many liters of the 30% concentrated solution should the chemist mix with the 5 liters of the 10% solution to achieve the desired 25% concentration?",
+    "options": [
+      {
+        "key": "A",
+        "value": "10 liters"
+      },
+      {
+        "key": "B",
+        "value": "12.5 liters"
+      },
+      {
+        "key": "C",
+        "value": "15 liters"
+      },
+      {
+        "key": "D",
+        "value": "17.5 liters"
+      }
+    ],
+    "correct_option": "C",
+    "canonical_solution": {
+      "steps": [
+        "Let 'x' be the volume (in liters) of the 30% concentrated solution needed.",
+        "The amount of acid from the 10% solution is 0.10 * 5 = 0.5 liters.",
+        "The amount of acid from the 30% solution is 0.30 * x liters.",
+        "The total amount of acid in the mixture will be 0.5 + 0.3x liters.",
+        "The total volume of the mixture will be 5 + x liters.",
+        "We want the final mixture to be 25% concentrated, so the equation is: (Total Acid) / (Total Volume) = Desired Concentration",
+        "(0.5 + 0.3x) / (5 + x) = 0.25",
+        "Multiply both sides by (5 + x): 0.5 + 0.3x = 0.25 * (5 + x)",
+        "Distribute 0.25: 0.5 + 0.3x = 1.25 + 0.25x",
+        "Subtract 0.25x from both sides: 0.5 + 0.05x = 1.25",
+        "Subtract 0.5 from both sides: 0.05x = 0.75",
+        "Divide by 0.05: x = 0.75 / 0.05",
+        "x = 15"
+      ],
+      "answer": "15 liters"
+    },
+    "generation_metadata": {
+      "difficulty": "Medium",
+      "topic": "Algebraic Mixture Problems",
+      "generated_by": "LLM"
+    }
+  },
+  {
+    "id": "TSD-001",
+    "domain": "TSD",
+    "story_text": "A delivery driver needs to transport goods from warehouse A to warehouse B, a distance of 240 km. On the outbound journey, due to heavy traffic, the driver maintains an average speed of 60 km/h. On the return journey, with lighter traffic, the driver averages 80 km/h. What is the average speed of the driver for the entire round trip?",
+    "options": [
+      "A) 68.57 km/h",
+      "B) 70 km/h",
+      "C) 72 km/h",
+      "D) 75 km/h"
+    ],
+    "correct_option": "A",
+    "canonical_solution": "Let the distance between warehouse A and warehouse B be D = 240 km.\nSpeed on the outbound journey (S1) = 60 km/h.\nSpeed on the return journey (S2) = 80 km/h.\n\nTime taken for the outbound journey (T1) = Distance / Speed1 = 240 km / 60 km/h = 4 hours.\nTime taken for the return journey (T2) = Distance / Speed2 = 240 km / 80 km/h = 3 hours.\n\nTotal distance covered for the round trip = D + D = 2D = 2 * 240 km = 480 km.\nTotal time taken for the round trip = T1 + T2 = 4 hours + 3 hours = 7 hours.\n\nAverage speed for the entire round trip = Total Distance / Total Time\nAverage speed = 480 km / 7 hours \nAverage speed \u2248 68.5714 km/h. \n\nTherefore, option A is the correct answer.",
+    "generation_metadata": {
+      "problem_type": "average_speed_round_trip",
+      "difficulty": "medium",
+      "topic": "Time, Speed, Distance"
+    }
+  },
+  {
+    "id": "pipe_problem_001",
+    "domain": "Pipes",
+    "story_text": "A large water tank needs to be filled for an agricultural irrigation system. Pipe A can fill the tank completely in 10 hours. Pipe B can fill the same tank in 15 hours. However, there's also a drain pipe, Pipe C, which can empty a full tank in 12 hours. If all three pipes are opened simultaneously when the tank is empty, how long will it take for the tank to be completely filled?",
+    "options": {
+      "A": "4 hours",
+      "B": "8 hours",
+      "C": "12 hours",
+      "D": "20 hours"
+    },
+    "correct_option": "C",
+    "canonical_solution": "Let the capacity of the tank be 1 unit.\nRate of Pipe A (filling) = 1/10 tank per hour.\nRate of Pipe B (filling) = 1/15 tank per hour.\nRate of Pipe C (emptying) = 1/12 tank per hour.\n\nWhen all three pipes are opened simultaneously, the net filling rate is:\nNet Rate = Rate A + Rate B - Rate C\nNet Rate = (1/10) + (1/15) - (1/12)\n\nTo sum these fractions, find the Least Common Multiple (LCM) of 10, 15, and 12. The LCM(10, 15, 12) = 60.\n\nConvert fractions to have a common denominator:\n1/10 = 6/60\n1/15 = 4/60\n1/12 = 5/60\n\nNet Rate = (6/60) + (4/60) - (5/60)\nNet Rate = (6 + 4 - 5) / 60\nNet Rate = (10 - 5) / 60\nNet Rate = 5 / 60\nNet Rate = 1 / 12 tank per hour.\n\nSince the net rate is 1/12 tank per hour, it will take 12 hours to fill 1 tank.\n\nTherefore, the tank will be completely filled in 12 hours.",
+    "generation_metadata": {
+      "timestamp": "2023-10-27T10:00:00Z"
+    }
+  },
+  {
+    "id": "pipes_001",
+    "domain": "Pipes",
+    "story_text": "A large industrial water tank has three pipes connected to it. Pipe A can fill the tank completely in 10 hours. Pipe B, another inlet pipe, can fill the same tank in 15 hours. Pipe C, an outlet pipe, can empty the full tank in 12 hours. If the tank is initially empty and all three pipes (Pipe A, Pipe B, and Pipe C) are opened simultaneously, how long will it take to fill the tank completely?",
+    "options": [
+      "A) 6 hours",
+      "B) 8 hours",
+      "C) 12 hours",
+      "D) 15 hours"
+    ],
+    "correct_option": "C",
+    "canonical_solution": "12 hours",
+    "generation_metadata": {
+      "difficulty": "Medium",
+      "scenario_type": "Tank Filling/Emptying",
+      "problem_type": "Work and Time"
+    }
+  }
+]
