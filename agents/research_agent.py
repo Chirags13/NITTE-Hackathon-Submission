@@ -1,79 +1,22 @@
+# agents/research_agent.py
 import json, os
-# This Research Agent writes a prefilled design_rules.json based on the HydraHacks brief.
-OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'design_rules.json')
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-design_rules = {
-    "valid_templates": [
-        {
-            "domain": "TSD",
-            "template": "Two objects at distance D, speeds v1 and v2, meet in t hours -> equation v1*t + v2*t = D",
-            "variables": [
-                "D",
-                "v1",
-                "v2"
-            ]
-        },
-        {
-            "domain": "Work",
-            "template": "Worker A does job in a days, B in b days. Combined work etc.",
-            "variables": [
-                "a",
-                "b"
-            ]
-        },
-        {
-            "domain": "Pipes",
-            "template": "Pipe A fills in a hours, Pipe B fills in b hours, with leak c hours",
-            "variables": [
-                "a",
-                "b",
-                "c"
-            ]
-        },
-        {
-            "domain": "Profit",
-            "template": "Cost price CP, profit p%, discount d%",
-            "variables": [
-                "CP",
-                "p",
-                "d"
-            ]
-        },
-        {
-            "domain": "Mixture",
-            "template": "Mix x liters and y liters, replace r liters, concentration changes",
-            "variables": [
-                "V",
-                "r"
-            ]
-        },
-        {
-            "domain": "Age",
-            "template": "Age ratios present and past/future",
-            "variables": [
-                "ageA",
-                "ageB"
-            ]
-        }
-    ],
-    "formula_sets": {
-        "TSD": "distance = speed * time; relative speed when moving towards = v1+v2",
-        "Work": "work rate = 1/time; combined rate = sum rates",
-        "Pipes": "fill rates add; leak is negative rate",
-        "Profit": "SP = CP*(1+p/100); discount applied on MP",
-        "Mixture": "replacement formula for milk-water repeated replacement",
-        "Age": "ratios translate to linear equations across years"
-    },
-    "impossible_checks": [
-        "no negative times or distances",
-        "speeds should be in realistic ranges (0.1 - 500 km/h)",
-        "no zero-division (time or rates must not be zero)",
-        "percentages 0-100 unless specified otherwise"
-    ],
-    "MCQ_distractor_rules": [
-        "include common mistakes: swapped speeds, arithmetic error, rounding variant, unit confusion"
+from utils.helpers import llm_call, safe_parse_json
+from utils.prompts import RESEARCH_PROMPT
+
+def run_research_agent():
+    print("🔍 Research Agent: Generating design rules ...")
+    msgs = [
+        {"role":"system","content":"You are the Research Agent. Return ONLY valid JSON. No extra text."},
+        {"role":"user","content": RESEARCH_PROMPT}
     ]
-}
-with open(OUT, 'w') as f:
-    json.dump(design_rules, f, indent=4)
-print('Wrote design rules to', OUT)
+    raw = llm_call(msgs, model="gemini-2.5-flash")
+    parsed = safe_parse_json(raw)
+    rules = parsed.get("design_rules", parsed) if isinstance(parsed, dict) else parsed
+    OUT = os.path.join(os.path.dirname(__file__), "..", "data", "design_rules.json")
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w") as f:
+        json.dump(rules, f, indent=4)
+    print(f"✅ Wrote dynamically generated design rules to {OUT}")
+
+if __name__ == "__main__":
+    run_research_agent()

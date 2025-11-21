@@ -1,115 +1,95 @@
 [
   {
-    "id": "TSD_QP_001",
-    "domain": "TSD",
-    "story_text": "Sarah is a courier driver. She needs to deliver a package 200 km away. For the first 120 km, she drives on the highway at an average speed of 80 km/h. The remaining distance is through city roads where her average speed drops to 40 km/h due to traffic. How much total time, in hours, will Sarah spend driving to complete the delivery?",
-    "options": [
-      "A. 3 hours",
-      "B. 3.5 hours",
-      "C. 4 hours",
-      "D. 4.5 hours"
-    ],
-    "correct_option": "B",
-    "canonical_solution": "1. Calculate the time taken for the highway segment:\n   Distance_highway = 120 km\n   Speed_highway = 80 km/h\n   Time_highway = Distance_highway / Speed_highway = 120 km / 80 km/h = 1.5 hours.\n\n2. Calculate the distance for the city road segment:\n   Total_distance = 200 km\n   Distance_city = Total_distance - Distance_highway = 200 km - 120 km = 80 km.\n\n3. Calculate the time taken for the city road segment:\n   Distance_city = 80 km\n   Speed_city = 40 km/h\n   Time_city = Distance_city / Speed_city = 80 km / 40 km/h = 2 hours.\n\n4. Calculate the total time spent driving:\n   Total_time = Time_highway + Time_city = 1.5 hours + 2 hours = 3.5 hours.\n\nTherefore, Sarah will spend a total of 3.5 hours driving.",
-    "generation_metadata": {
-      "date": "2023-10-27",
-      "version": "1.0",
-      "difficulty": "Medium",
-      "topic": "Time calculation for a multi-segment journey with varying speeds"
-    }
-  },
-  {
-    "id": "age_problem_001",
-    "domain": "Age",
-    "story_text": "Sarah is currently twice as old as her brother, Tom. In 5 years, the sum of their ages will be 40 years. How old is Tom currently?",
-    "options": [
-      "A) 10 years",
-      "B) 20 years",
-      "C) 15 years",
-      "D) 25 years"
-    ],
-    "correct_option": "A",
-    "canonical_solution": {
-      "steps": [
-        "Let Tom's current age be T years.",
-        "Since Sarah is currently twice as old as Tom, Sarah's current age is 2T years.",
-        "In 5 years, Tom's age will be T + 5 years.",
-        "In 5 years, Sarah's age will be 2T + 5 years.",
-        "The sum of their ages in 5 years will be (T + 5) + (2T + 5).",
-        "We are given that this sum is 40 years, so (T + 5) + (2T + 5) = 40.",
-        "Combine like terms: 3T + 10 = 40.",
-        "Subtract 10 from both sides: 3T = 30.",
-        "Divide by 3: T = 10.",
-        "Therefore, Tom's current age is 10 years."
-      ],
-      "answer": "10 years"
-    },
-    "generation_metadata": {
-      "timestamp": "2024-07-30T12:00:00Z",
-      "model": "GPT-4o"
-    }
-  },
-  {
-    "id": "pipes_problem_001",
-    "domain": "Pipes",
-    "story_text": "A large industrial water tank has a capacity of 600 liters. There are two pipes connected to it: Pipe A, an inlet pipe, can fill the entire tank in 20 minutes. Pipe B, an outlet pipe, can drain the entire tank in 30 minutes. If the tank is initially empty and both pipes are opened simultaneously, how long will it take to fill the tank completely?",
-    "options": [
-      "A. 10 minutes",
-      "B. 12 minutes",
-      "C. 60 minutes",
-      "D. 90 minutes"
-    ],
-    "correct_option": "C",
-    "canonical_solution": "Let the capacity of the tank be V units (e.g., 600 liters, as it's the LCM of 20 and 30, or simply V for a general approach).\n\nRate of Pipe A (filling rate): It fills V units in 20 minutes. So, its rate is V/20 units per minute.\nRate of Pipe B (draining rate): It drains V units in 30 minutes. So, its rate is V/30 units per minute.\n\nWhen both pipes are opened simultaneously, the net rate of filling the tank is the difference between the filling rate and the draining rate:\nNet Rate = Rate of Pipe A - Rate of Pipe B\nNet Rate = V/20 - V/30\n\nTo subtract these fractions, find a common denominator, which is 60:\nNet Rate = (3V/60) - (2V/60)\nNet Rate = (3V - 2V)/60\nNet Rate = V/60 units per minute.\n\nThe time taken to fill the tank (T) is the total capacity divided by the net filling rate:\nT = Capacity / Net Rate\nT = V / (V/60)\nT = V * (60/V)\nT = 60 minutes.\n\nThus, it will take 60 minutes to fill the tank completely.",
-    "generation_metadata": {
-      "problem_type": "Work and Time - Pipes and Cisterns",
-      "difficulty": "Medium",
-      "concept_tested": "Combined rates of pipes (filling and emptying)"
-    }
-  },
-  {
-    "id": "work_prob_001",
-    "domain": "Work",
-    "story_text": "Alice can paint a room in 6 hours by herself. Bob can paint the same room in 4 hours by himself. If Alice and Bob work together, how long will it take them to paint the room?",
-    "options": [
-      "A. 10 hours",
-      "B. 5 hours",
-      "C. 2.4 hours",
-      "D. 3 hours"
-    ],
-    "correct_option": "C",
-    "canonical_solution": "2.4 hours",
-    "generation_metadata": {
-      "original_prompt": "Generate ONE quantitative word problem.\n\nRequirements:\n- Include real-world scenario.\n- Provide 4 MCQ options (A-D).\n- Answers may be numeric OR text OR expressions (e.g., \"2.5 hours\", \"8 km upstream\", \"ratio 3:5\").\n- Include:\n    id\n    domain\n    story_text\n    options\n    correct_option\n    canonical_solution\n    generation_metadata\nReturn ONLY JSON.\n\nDomain: Work",
-      "timestamp": "2023-10-27T10:00:00Z"
-    }
-  },
-  {
-    "id": "WP001_Work_Efficiency_Interruption",
-    "domain": "Work",
-    "story_text": "Sarah can paint a room in 6 hours. Mark can paint the same room in 8 hours. If they work together for 2 hours, and then Sarah leaves, how long will it take Mark to finish the remaining work alone?",
+    "id": "d2adc8a2",
+    "domain": "Work & Time",
+    "story_text": "Person A can complete a work in 17 days. Person B can complete the same work in 39 days. If they work together, in how many days will the work be completed?",
     "options": {
-      "A": "3 hours",
-      "B": "3.5 hours",
-      "C": "3 1/3 hours",
-      "D": "4 hours"
+      "A": "663/56 days",
+      "B": "56 days",
+      "C": "28 days",
+      "D": "56/663 days"
     },
-    "correct_option": "C",
-    "canonical_solution": {
-      "steps": [
-        "Determine Sarah's work rate: 1 room / 6 hours = 1/6 room per hour.",
-        "Determine Mark's work rate: 1 room / 8 hours = 1/8 room per hour.",
-        "Calculate their combined work rate: (1/6) + (1/8) = 4/24 + 3/24 = 7/24 room per hour.",
-        "Calculate the amount of work done together in 2 hours: 2 hours * (7/24 room/hour) = 14/24 = 7/12 of the room.",
-        "Calculate the remaining work: 1 (whole room) - 7/12 (work done) = 5/12 of the room.",
-        "Calculate the time it will take Mark to finish the remaining work alone: (Remaining work) / (Mark's rate) = (5/12) / (1/8) = (5/12) * 8 = 40/12 = 10/3 hours."
-      ],
-      "answer": "3 1/3 hours"
-    },
+    "correct_option": "A",
+    "canonical_solution": "663/56 days",
     "generation_metadata": {
-      "difficulty": "Medium",
-      "problem_type": "Combined work with interruption",
-      "source": "Original"
-    }
+      "template_used": "WT_001",
+      "variables_used": {
+        "timeA": 17,
+        "timeB": 39
+      },
+      "method": "template"
+    },
+    "difficulty": "medium",
+    "difficulty_reason": "The problem requires calculating individual work rates, combining them by adding fractions, and then taking the reciprocal to find the total time. This involves more than a single arithmetic step, specifically fraction addition and then an inversion, which counts as two distinct steps or combining two concepts (individual rates and combined rates)."
+  },
+  {
+    "id": "9ea968f8",
+    "domain": "Profit, Loss & Discount",
+    "story_text": "A shopkeeper buys an item for Rs. 880.62. He sells it at a profit of 6.26%. What is the selling price of the item?",
+    "options": {
+      "A": "Rs. 935.79",
+      "B": "Rs. 825.84",
+      "C": "Rs. 880.62",
+      "D": "Rs. 935.89"
+    },
+    "correct_option": "A",
+    "canonical_solution": "Cost Price = Rs. 880.62\nProfit Percent = 6.26%\nSelling Price = Cost Price * (1 + Profit Percent / 100)\nSelling Price = 880.62 * (1 + 6.26 / 100)\nSelling Price = 880.62 * (1 + 0.0626)\nSelling Price = 880.62 * 1.0626\nSelling Price = 935.790972\nRounding to two decimal places, the Selling Price is Rs. 935.79.",
+    "generation_metadata": {
+      "template_used": "PLD_001",
+      "variables_used": {
+        "cost_price": 880.62,
+        "profit_percent": 6.26
+      },
+      "method": "template"
+    },
+    "difficulty": "easy",
+    "difficulty_reason": "The question requires the application of a single formula to calculate the selling price given the cost price and profit percentage (SP = CP * (1 + P%/100)). This directly fits the definition of 'easy' as a 'single formula' step."
+  },
+  {
+    "id": "b7f0c1e8",
+    "domain": "Work & Time",
+    "story_text": "Person A can complete a certain task in 12 days. Person B can complete the same task in 18 days. If they work together, in how many days will they complete the task?",
+    "options": {
+      "A": "7.2 days",
+      "B": "15 days",
+      "C": "30 days",
+      "D": "10.8 days"
+    },
+    "correct_option": "A",
+    "canonical_solution": "Let Person A's time to complete the work be $T_A = 12$ days. Let Person B's time to complete the work be $T_B = 18$ days. \n\nPerson A's work rate = $1/T_A = 1/12$ of the work per day. \nPerson B's work rate = $1/T_B = 1/18$ of the work per day. \n\nWhen they work together, their combined work rate is the sum of their individual work rates: \nCombined Work Rate = $1/12 + 1/18$ \nTo add these fractions, find a common denominator, which is 36. \n$1/12 = 3/36$ \n$1/18 = 2/36$ \n\nCombined Work Rate = $3/36 + 2/36 = 5/36$ of the work per day. \n\nThe total time taken to complete the work together is the reciprocal of their combined work rate: \nTotal Time = $1 / (5/36) = 36/5$ days. \n\n$36/5 = 7.2$ days. \n\nAlternatively, using the formula for two people working together: \nTime together = $(T_A \\times T_B) / (T_A + T_B)$ \nTime together = $(12 \\times 18) / (12 + 18)$ \nTime together = $216 / 30$ \nTime together = $7.2$ days.",
+    "generation_metadata": {
+      "template_used": "WT_001",
+      "variables_used": {
+        "timeA": 12,
+        "timeB": 18
+      },
+      "method": "template"
+    },
+    "difficulty": "medium",
+    "difficulty_reason": "The problem requires multiple steps to solve. One common approach involves calculating the individual work rates (1/12 and 1/18), combining them by adding fractions (finding a common denominator and summing them), and then taking the reciprocal of the combined rate to find the total time. Alternatively, using the direct formula for two people working together, Time = (T_A * T_B) / (T_A + T_B), requires multiplication, addition, and division. Both methods involve more than a single formula or one arithmetic step, fitting the definition of 'medium' which requires 2 steps or combining 2 concepts."
+  },
+  {
+    "id": "c3a41002",
+    "domain": "Mixtures & Ratio",
+    "story_text": "A mixture contains milk and water in the ratio 3:5. If the total volume of the mixture is 88 liters, how much milk and water are there in the mixture?",
+    "options": {
+      "A": "33 liters of milk, 55 liters of water",
+      "B": "55 liters of milk, 33 liters of water",
+      "C": "40 liters of milk, 48 liters of water",
+      "D": "30 liters of milk, 58 liters of water"
+    },
+    "correct_option": "A",
+    "canonical_solution": "The ratio of milk to water is 3:5. The total number of parts in the ratio is 3 + 5 = 8 parts. The total volume of the mixture is 88 liters. Value of one part = Total volume / Total parts = 88 liters / 8 = 11 liters. Volume of milk = 3 parts * 11 liters/part = 33 liters. Volume of water = 5 parts * 11 liters/part = 55 liters. So, there are 33 liters of milk and 55 liters of water in the mixture.",
+    "generation_metadata": {
+      "template_used": "MR_001",
+      "variables_used": {
+        "milk_ratio": 3,
+        "water_ratio": 5,
+        "total_volume": 88
+      },
+      "method": "template"
+    },
+    "difficulty": "medium",
+    "difficulty_reason": "The problem requires combining two concepts: understanding ratios as parts and applying proportionality to distribute a total quantity. It involves multiple arithmetic steps (summing ratio parts, dividing total volume by total parts, and multiplying individual ratio parts by the value per part), which makes it more than 'easy' (single formula or 1 arithmetic step). However, it does not require complex interpretation or multiple distinct concepts from different mathematical domains (e.g., algebra and geometry), nor particularly intricate multi-step reasoning that would classify it as 'hard'."
   }
 ]

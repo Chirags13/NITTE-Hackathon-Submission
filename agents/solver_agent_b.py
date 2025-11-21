@@ -1,26 +1,31 @@
+# agents/solver_agent_b.py
 import json
 from utils.helpers import llm_call, safe_parse_json
 from utils.prompts import SOLVER_B_PROMPT
 
 def solve_b(q):
+    schema = {
+        "method": "string",
+        "steps": "string",
+        "answer": "string",
+        "confidence": "number"
+    }
+
     msgs = [
         {
             "role": "system",
             "content": (
-                "You are Solver B.\n"
-                "You MUST solve the question using a *different* method from Solver A:\n"
-                "- reverse reasoning\n"
-                "- unit checking\n"
-                "- brute-force numeric substitution\n"
-                "- logical elimination\n"
-                "Return ONLY valid JSON.\n"
-                "Answers may be numeric, text, units, expressions, or ratios.\n"
-                "Your JSON MUST contain:\n"
+                "You are Solver B. Solve the problem using a DIFFERENT method than Solver A.\n"
+                "- Use logical elimination, unit checking, reverse reasoning, or substitution.\n"
+                "- DO NOT output letters like 'A', 'B', 'C'.\n"
+                "- DO NOT return option labels. RETURN THE ACTUAL FINAL ANSWER.\n"
+                "- ALWAYS include units (km/h, liters, years, hours, % etc.) if present.\n\n"
+                "Return ONLY VALID JSON in this exact schema:\n"
                 "{\n"
-                '  "method": "...",\n'
-                '  "steps": "...",\n'
-                '  "answer": "...",\n'
-                '  "confidence": 0.0 to 1.0\n'
+                "  \"method\": \"...\",\n"
+                "  \"steps\": \"...\",\n"
+                "  \"answer\": \"...\",\n"
+                "  \"confidence\": 0.0-1.0\n"
                 "}\n"
             )
         },
@@ -28,14 +33,23 @@ def solve_b(q):
         {"role": "assistant", "content": json.dumps(q)}
     ]
 
-    # Use gemini-2.0-flash (working model)
     raw = llm_call(msgs, model="gemini-2.5-flash")
-
     obj = safe_parse_json(raw)
 
-    # If Gemini accidentally outputs numeric_answer, fix it
-    if "numeric_answer" in obj:
-        obj["answer"] = obj["numeric_answer"]
-        del obj["numeric_answer"]
+    # fallback protection
+    if not obj or not isinstance(obj, dict):
+        return {
+            "method": "fallback",
+            "steps": "LLM returned invalid JSON",
+            "answer": "",
+            "confidence": 0.0
+        }
+
+    # sanity fix
+    if "answer" not in obj or obj["answer"] in ["", None]:
+        obj["answer"] = ""
+
+    if "confidence" not in obj:
+        obj["confidence"] = 0.0
 
     return obj

@@ -1,3 +1,4 @@
+# utils/helpers.py
 import os, json
 from dotenv import load_dotenv
 load_dotenv('.env.local')
@@ -11,32 +12,46 @@ if not GEMINI_API_KEY:
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 def llm_call(messages, model="gemini-2.5-flash", temperature=0.0, max_tokens=800):
-    # Combine messages into one prompt
+    # Combine messages into one prompt (keeps compatibility with your current usage)
     prompt = ""
     for m in messages:
-        prompt += f"{m['role'].upper()}: {m['content']}\n"
+        role = m.get("role", "user").upper()
+        content = m.get("content", "")
+        prompt += f"{role}: {content}\n"
+    resp = client.models.generate_content(model=model, contents=prompt)
+    # resp.text is expected
+    return getattr(resp, "text", str(resp))
 
-    # New SDK signature (v0.5+)
-    resp = client.models.generate_content(
-        model=model,
-        contents=prompt
-    )
+def safe_parse_json(text: str):
+    """
+    Robust JSON extractor:
+    - Remove code fences and markdown
+    - Find the largest {...} block
+    - Strip trailing commas
+    - Return parsed dict or {'error':..., 'raw':...}
+    """
+    if text is None:
+        return {"error": "no_text", "raw": ""}
 
-    return resp.text
-
-
-def safe_parse_json(text):
     try:
-        return json.loads(text)
-    except:
-        start = text.find("{")
-        end = text.rfind("}")
-        return json.loads(text[start:end+1])
+        # remove common fences
+        cleaned = text.replace("```json", "").replace("```", "").strip()
+        # remove markdown quotes
+        if cleaned.startswith(">"):
+            cleaned = "\n".join([line.lstrip("> ").rstrip() for line in cleaned.splitlines()])
 
-def is_close(a, b, rel_tol=1e-3, abs_tol=1e-2):
-    try:
-        a = float(a)
-        b = float(b)
-    except:
-        return False
-    return abs(a - b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol)
+        # find first { and last } balancing
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start == -1 or end == -1 or end <= start:
+            return {"error": "invalid_json", "raw": cleaned}
+
+        candidate = cleaned[start:end+1]
+
+        # remove trailing commas before } or ]
+        candidate = candidate.replace(",}", "}").replace(",]", "]")
+
+        # try loading
+        return json.loads(candidate)
+    except Exception as e:
+        return {"error": "invalid_json", "raw": text}
