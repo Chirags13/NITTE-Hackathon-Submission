@@ -1,0 +1,3 @@
+
+import os
+print("Loaded key:", os.getenv("GEMINI_API_KEY"))
