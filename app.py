@@ -81,7 +81,7 @@ h1, h2, h3 {
 .big-title {
     font-size: 40px;
     font-weight: 900;
-    padding: 10px 0px;
+    padding: 2px 0px;
     background: linear-gradient(90deg, #ff7f50, #ffce00);
     -webkit-background-clip: text;
     color: transparent;

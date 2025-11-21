@@ -9,7 +9,7 @@ st.set_page_config(page_title="Detailed Report", layout="wide")
 st.title("📊 Detailed Question-Level Report")
 
 # ---------------------------------------------------------
-# REMOVE EXTRA SPACING ABOVE CANONICAL TEXT + CLEAN EXPANDERS
+# STYLE FIXES (spacing + canonical formatting)
 # ---------------------------------------------------------
 st.markdown("""
 <style>
@@ -28,11 +28,26 @@ st.markdown("""
 .canonical-box {
     margin-top: -10px !important;
 }
+
+/* Difficulty badge */
+.diff-badge {
+    background-color:#e7f3ff;
+    padding:6px 12px;
+    border-radius:6px;
+    color:#004f91;
+    font-weight:600;
+    font-size:14px;
+    border:1px solid #b7d9ff;
+    display:inline-block;
+    margin-bottom:12px;
+}
 </style>
 """, unsafe_allow_html=True)
 
+
+
 # ---------------------------------------------------------
-# VALIDATION
+# LOAD + VALIDATION
 # ---------------------------------------------------------
 if not VALID_FILE.exists():
     st.warning("No validated questions found. Generate some first.")
@@ -46,10 +61,33 @@ selected = st.selectbox("Select Question", ids)
 entry = next(q for q in raw if q["question"]["id"] == selected)
 q = entry["question"]
 
+difficulty = q.get("difficulty", "Unknown").title()
+
+
 # ---------------------------------------------------------
-# QUESTION DISPLAY
+# TITLE + DIFFICULTY BADGE
 # ---------------------------------------------------------
-st.subheader(f"Question ID: {q['id']}")
+st.markdown(
+    f"""
+    <div style="
+        padding:10px 16px;
+        background:#1f1f1f;
+        border-radius:8px;
+        border-left:4px solid #4a76ff;
+        margin-bottom:12px;
+        color:#dcdcdc;
+    ">
+        <h3 style="margin:0;">Question ID: {q['id']}</h3>
+        <div class="diff-badge">Difficulty: {difficulty}</div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ---------------------------------------------------------
+# QUESTION + ANSWERS
+# ---------------------------------------------------------
 st.info(q["story_text"])
 
 st.write("### Options")
@@ -59,8 +97,9 @@ for key, value in q["options"].items():
 st.write("### Correct Answer")
 st.success(q["correct_option"])
 
+
 # ---------------------------------------------------------
-# CANONICAL SOLUTION (Updated Style)
+# CANONICAL SOLUTION
 # ---------------------------------------------------------
 st.write("### Canonical Solution")
 
@@ -95,6 +134,7 @@ with st.expander("🔧 Solver B Output"):
 
 with st.expander("🔍 Validation Details"):
     st.json(entry.get("validation", {}))
+
 
 # ---------------------------------------------------------
 # DOWNLOAD

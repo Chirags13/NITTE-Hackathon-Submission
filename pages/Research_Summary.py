@@ -35,28 +35,9 @@ st.json(rules)
 # --------------------
 # Pretty Highlighted Viewer (Optional)
 # --------------------
-st.markdown("### Styled JSON (Better Readability)")
 
-styled = json.dumps(rules, indent=2)
 
-st.markdown(
-    f"""
-    <div style="
-        background:#ffffff;
-        padding:20px;
-        border-radius:10px;
-        border:1px solid #e5e7eb;
-        font-size:15px;
-        line-height:1.5;
-        font-family: 'Consolas', monospace;
-        white-space:pre-wrap;
-        color:#1e293b;
-        ">
-        {styled}
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+
 
 # --------------------
 # Download Button

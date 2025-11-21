@@ -8,6 +8,9 @@ st.set_page_config(page_title="Quiz", layout="wide")
 
 st.title("📘 Take the Quiz")
 
+# ------------------------
+# LOAD QUESTIONS
+# ------------------------
 def load_questions():
     if VALID_FILE.exists():
         raw = json.load(open(VALID_FILE))
@@ -20,12 +23,36 @@ if not questions:
     st.warning("No questions available. Generate them from the main page.")
     st.stop()
 
-score = 0
+# Difficulty badge styling
+st.markdown("""
+<style>
+.diff-badge {
+    background-color:#e7f3ff;
+    padding:6px 12px;
+    border-radius:6px;
+    color:#004f91;
+    font-weight:600;
+    font-size:14px;
+    border:1px solid #b7d9ff;
+    display:inline-block;
+    margin-bottom:12px;
+}
+</style>
+""", unsafe_allow_html=True)
+
 responses = {}
 
+# ------------------------
+# RENDER QUESTIONS
+# ------------------------
 for q in questions:
     st.write("---")
     st.subheader(q["story_text"])
+
+    # Show difficulty
+    difficulty = q.get("difficulty", "Unknown").title()
+    st.markdown(f"<div class='diff-badge'>Difficulty: {difficulty}</div>", unsafe_allow_html=True)
+
     options = q.get("options", {})
 
     answer = st.radio(
@@ -35,11 +62,10 @@ for q in questions:
     )
     responses[q["id"]] = answer[0]
 
+# ------------------------
+# SUBMIT
+# ------------------------
 st.write("---")
 if st.button("Submit Quiz"):
-    correct = 0
-    for q in questions:
-        if responses.get(q["id"]) == q["correct_option"]:
-            correct += 1
-
+    correct = sum(1 for q in questions if responses.get(q["id"]) == q["correct_option"])
     st.success(f"Your Score: {correct}/{len(questions)}")
