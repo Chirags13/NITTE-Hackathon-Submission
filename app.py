@@ -1,157 +1,266 @@
 import json
+import time
 import streamlit as st
 from pathlib import Path
 import pandas as pd
 import subprocess
+from accuracy_report import compute_accuracy
 
-# ================================
-# FILE PATHS
-# ================================
+# ===========================
+# LIGHT NEO-BRUTALIST THEME
+# ===========================
+st.set_page_config(
+    page_title="Quant Generator Dashboard",
+    layout="wide"
+)
+st.markdown("""
+<style>
+
+/* ---- Change ALL expander dropdown arrows ---- */
+
+details summary p {
+    font-size: 18px !important;
+}
+
+/* Remove default arrow */
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Add custom arrow */
+details summary::before {
+    content: "▼ ";              /* Closed state icon */
+    color: #ff8c00;             /* Orange */
+    font-size: 18px;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+details[open] summary::before {
+    content: "▲ ";              /* Open state icon */
+    color: #00eaff;             /* Cyan */
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# CUSTOM CSS
+st.markdown("""
+<style>
+/* ---- Change ALL expander dropdown arrows ---- */
+
+details summary p {
+    font-size: 18px !important;
+}
+
+/* Remove default arrow */
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Add custom arrow */
+details summary::before {
+    content: "▼ ";              /* Closed state icon */
+    color: #ff8c00;             /* Orange */
+    font-size: 18px;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+details[open] summary::before {
+    content: "▲ ";              /* Open state icon */
+    color: #00eaff;             /* Cyan */
+}
+/* HEADERS */
+h1, h2, h3 {
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+/* MAIN TITLE */
+.big-title {
+    font-size: 40px;
+    font-weight: 900;
+    padding: 10px 0px;
+    background: linear-gradient(90deg, #ff7f50, #ffce00);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* BUTTONS */
+.stButton>button {
+    background-color: #FF7F50;
+    border: 3px solid black;
+    padding: 6px 16px;
+    font-weight: 700;
+    border-radius: 6px;
+}
+.stButton>button:hover {
+    background-color: #FF6F3C;
+    border-color: #000;
+}
+
+/* CONTAINERS */
+.block {
+    padding: 18px;
+    border: 3px solid black;
+    border-radius: 8px;
+    background: #ffffff;
+    margin-bottom: 14px;
+}
+
+/* PROGRESS BAR LABEL */
+.progress-text {
+    font-weight: 700;
+    font-size: 16px;
+}
+</style>
+""", unsafe_allow_html=True)
+st.markdown("""
+<style>
+
+#sidebar-toggle {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 9999;
+    background: #3B82F6;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar-collapsed [data-testid="stSidebar"] {
+    width: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+</style>
+
+<script>
+function toggleSidebar() {
+    const body = window.parent.document.body;
+    body.classList.toggle('sidebar-collapsed');
+}
+</script>
+
+<div id="sidebar-toggle" onclick="toggleSidebar()">☰</div>
+
+""", unsafe_allow_html=True)
+
+# =============================================
+# LOAD VALIDATED QUESTIONS
+# =============================================
 VALID_FILE = Path("data/validated_questions.json")
 
-st.set_page_config(page_title="Quant Generator Dashboard", layout="wide")
-st.title("Quant Word Problem Generator — Dashboard")
-
-
-# ================================
-# LOAD QUESTIONS SAFELY
-# ================================
 def load_questions():
     if not VALID_FILE.exists():
         return []
-
     raw = json.load(open(VALID_FILE, "r"))
-    cleaned = []
-
+    formatted = []
     for entry in raw:
-        # Your file format: [{"question": {...}, "solver_a": {...}, ...}]
         if "question" in entry:
             q = entry["question"]
-
-            # merge solver + validation for UI access
             q["solver_a"] = entry.get("solver_a", {})
             q["solver_b"] = entry.get("solver_b", {})
             q["validation"] = entry.get("validation", {})
-
-            cleaned.append(q)
-
-        # fallback safety (old format)
-        elif isinstance(entry, dict):
-            cleaned.append(entry)
-
-    return cleaned
-
+            formatted.append(q)
+    return formatted
 
 questions = load_questions()
 
-# ================================
-# SIDEBAR CONTROLS
-# ================================
-st.sidebar.header("Controls")
-st.sidebar.subheader("Generation Settings")
+# =============================================
+# MAIN HEADING
+# =============================================
+st.markdown('<div class="big-title">SELF-VALIDATING QUANT WORD PROBLEM GENERATOR & DEPLOYER</div>', unsafe_allow_html=True)
 
-generate_count = st.sidebar.number_input("How many questions?", 1, 50, 5)
+st.write("---")
 
-domain_choices = [
-    "ALL",
-    "Time, Speed & Distance",
-    "Work & Time",
-    "Pipes & Cisterns",
-    "Profit, Loss & Discount",
-    "Mixtures & Ratio",
-    "Age-Based Problems"
-]
+# =============================================
+# GENERATION CONTROLS (INLINE)
+# =============================================
+col1, col2 = st.columns([1, 1])
 
-selected_domain = st.sidebar.selectbox("Select domain", domain_choices)
+with col1:
+    target = st.number_input("Number of Questions", 1, 50, 5)
 
-if st.sidebar.button("Run Generator"):
-    with st.spinner("Generating more questions..."):
-        subprocess.run([
-            "python", "-m", "agents.orchestrator",
-            "--target", str(generate_count),
-            "--domain", selected_domain
-        ])
-    st.success("Generation completed!")
+with col2:
+    domain = st.selectbox("Domain", [
+        "ALL",
+        "Time, Speed & Distance",
+        "Work & Time",
+        "Pipes & Cisterns",
+        "Profit, Loss & Discount",
+        "Mixtures & Ratio",
+        "Age-Based Problems"
+    ])
+
+run_button = st.button("⚙️ Run Generator", use_container_width=True)
+
+# =============================================
+# RUN GENERATOR
+# =============================================
+if run_button:
+    st.markdown("<div class='progress-text'>Running Agents… Please wait</div>", unsafe_allow_html=True)
+    progress = st.progress(0)
+
+    for i in range(1, 101, 15):
+        progress.progress(i)
+        time.sleep(0.15)
+
+    subprocess.run([
+        "python", "-m", "agents.orchestrator",
+        "--target", str(target),
+        "--domain", domain
+    ])
+
+    st.success("Generation complete!")
     st.rerun()
 
-# ================================
-# MAIN TABLE - VALIDATED QUESTIONS
-# ================================
-st.markdown("### Validated Questions")
-st.write(f"Total Validated: **{len(questions)}**")
+# =============================================
+# NAVIGATION BUTTONS
+# =============================================
+colA, colB, colC = st.columns(3)
 
-if len(questions) == 0:
-    st.warning("No validated questions found yet. Run generator from the sidebar!")
-    st.stop()
+with colA:
+    st.page_link("pages/Research_Summary.py", label="View Research Summary", icon="📐")
 
-# TABLE VIEW
-df = pd.DataFrame([
-    {
-        "ID": q.get("id"),
-        "Domain": q.get("domain"),
-        "Story": q.get("story_text", "")[:80] + "..." if len(q.get("story_text", "")) > 80 else q.get("story_text")
-    }
-    for q in questions
-])
+with colB:
+    st.page_link("pages/Quiz.py", label="Start Quiz", icon="📘")
 
-st.dataframe(df, height=300, width="stretch")
+with colC:
+    st.page_link("pages/Report.py", label="View Detailed Report", icon="📊")
 
-# ================================
-# DETAIL VIEW OF SELECTED QUESTION
-# ================================
-st.markdown("---")
-st.markdown("### 🔍 View Full Question")
 
-# Build ID list for dropdown
-ids = [q.get("id") for q  in questions if q.get("id")]
-selected_id = st.selectbox("Select a question", ids)
+st.write("---")
 
-def find_question(qid):
-    for q in questions:
-        if q.get("id") == qid:
-            return q
-    return None
+# =============================================
+# ACCURACY REPORT SECTION
+# =============================================
+st.header("📊 Accuracy Report") 
 
-q = find_question(selected_id)
+summary = compute_accuracy()
 
-if q is None:
-    st.error("❌ Could not load this question due to inconsistent format.")
-    st.stop()
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("Total Generated", summary["valid_questions"] + summary["invalid_questions"])
+col2.metric("Valid", summary["valid_questions"])
+col3.metric("Invalid", summary["invalid_questions"])
+col4.metric("Acceptance Rate", f"{(summary['valid_questions'] / (summary['valid_questions'] + summary['invalid_questions'])) * 100:.2f}%")
 
-# ================================
-# DISPLAY QUESTION DETAILS
-# ================================
-st.subheader(q.get("id"))
-st.write("**Domain:**", q .get("domain", "Unknown"))
-st.write("**Problem:**")
-st.info(q.get("story_text", "No story text available"))
+# Domain Accuracy display
+st.subheader("Domain Accuracy")
+for dom, info in summary["domain_accuracy"].items():
+    st.write(f"**{dom}**: {info['valid']} / {info['total']} valid")
 
-# OPTIONS
-st.write("### Options")
-options = q.get("options", {})
+# Difficulty distribution
+with st.expander("Difficulty Distribution (Valid Only)"):
+    st.json(summary["difficulty_distribution"])
 
-# list → A,B,C,D dict
-if isinstance(options, list):
-    options = {k: v for k, v in zip(["A", "B", "C", "D"], options)}
+# Solver agreement
+with st.expander("Solver Agreement"):
+    st.json(summary["solver_agreement"])
 
-correct = q.get("correct_option")
-
-for key, value in options.items():
-    if key == correct:
-        st.success(f"{key}. {value}")
-    else:
-        st.write(f"{key}. {value}")
-
-# SOLUTION
-st.write("### Canonical Solution")
-st.code(q.get("canonical_solution", "No solution provided"))
-
-# OPTIONAL: Solver and validation if you want below
-with st.expander("🔧 Solver A Output"):
-    st.json(q.get("solver_a", {}))
-
-with st.expander("🔧 Solver B Output"):
-    st.json(q.get("solver_b", {}))
-
-with st.expander("🔍 Validation Details"):
-    st.json(q.get("validation", {}))
+st.write("---")
+st.info("Use the sidebar options to generate fresh batches and navigate to quiz or detailed view.")

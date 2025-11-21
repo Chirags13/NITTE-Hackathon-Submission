@@ -1,38 +1,131 @@
 [
   {
     "question": {
-      "id": "e17bfd47",
-      "domain": "Pipes & Cisterns",
-      "story_text": "Pipe A can fill a tank in 13 hours. Pipe B can empty the same tank in 11 hours. If both pipes are opened simultaneously, how much time will it take to fill the tank?",
+      "id": "25f0bb69",
+      "domain": "Time, Speed & Distance",
+      "story_text": "Alice and Bob start walking towards each other from two points 178.04 km apart. Alice walks at 4.57 km/hr and Bob walks at 4.16 km/hr. After how many hours will they meet?",
       "options": {
-        "A": "143/2 hours",
-        "B": "143/24 hours",
-        "C": "24/143 hours",
-        "D": "Cannot be filled"
+        "A": "20.39 hours",
+        "B": "20.00 hours",
+        "C": "19.80 hours",
+        "D": "21.50 hours"
       },
-      "correct_option": "D",
-      "canonical_solution": "Pipe A's filling rate = 1/13 tank per hour.\nPipe B's emptying rate = 1/11 tank per hour.\nWhen both pipes are opened, the net rate of change in the tank's volume is the filling rate minus the emptying rate:\nNet Rate = (1/13) - (1/11) tank per hour.\nTo subtract these fractions, find a common denominator, which is 13 * 11 = 143.\nNet Rate = (1 * 11) / (13 * 11) - (1 * 13) / (11 * 13)\nNet Rate = 11/143 - 13/143\nNet Rate = (11 - 13) / 143\nNet Rate = -2/143 tank per hour.\nSince the net rate is negative, the tank is emptying faster than it is filling. Therefore, if the tank is empty or partially full, it will never be filled under these conditions. The correct answer is that the tank cannot be filled.",
+      "correct_option": "A",
+      "canonical_solution": "When two objects move towards each other, their relative speed is the sum of their individual speeds. Relative Speed = Speed of Alice + Speed of Bob = 4.57 km/hr + 4.16 km/hr = 8.73 km/hr. The time taken for them to meet is given by Time = Total Distance / Relative Speed. Time = 178.04 km / 8.73 km/hr = 20.39404... hours. Rounded to two decimal places, they will meet after approximately 20.39 hours.",
       "generation_metadata": {
-        "template_used": "PC_001_InletOutlet",
+        "template_used": "TSD_RS_002",
         "variables_used": {
-          "timeA": 13,
-          "timeB": 11
+          "person1": "Alice",
+          "person2": "Bob",
+          "distance_km": 178.04,
+          "speed1_kmph": 4.57,
+          "speed2_kmph": 4.16
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires two distinct steps: first, calculating the relative speed by adding the individual speeds (combining the concept of relative speed), and second, using the standard Time = Distance / Speed formula to find the meeting time. This aligns with the '2 steps or requires combining 2 concepts' definition for a 'medium' difficulty question."
+    },
+    "solver_a": {
+      "equation_model": "Let D be the total distance between Alice and Bob, S_A be Alice's speed, S_B be Bob's speed, and T be the time until they meet. Since they are walking towards each other, their relative speed is the sum of their individual speeds. The total distance covered by both in time T is D. Therefore, the equation model is D = (S_A + S_B) * T, which can be rearranged to T = D / (S_A + S_B).",
+      "derivation": "Given:\nTotal distance (D) = 178.04 km\nAlice's speed (S_A) = 4.57 km/hr\nBob's speed (S_B) = 4.16 km/hr\n\nStep 1: Calculate their relative speed (S_relative). When two objects move towards each other, their relative speed is the sum of their individual speeds.\nS_relative = S_A + S_B\nS_relative = 4.57 km/hr + 4.16 km/hr\nS_relative = 8.73 km/hr\n\nStep 2: Calculate the time (T) it takes for them to meet using the formula Time = Distance / Speed.\nT = D / S_relative\nT = 178.04 km / 8.73 km/hr\nT = 20.394043527949596 hours\n\nStep 3: Round the result to two decimal places.\nT \\approx 20.39 hours",
+      "answer": "20.39 hours",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Reverse Reasoning (Plug-in Verification)",
+      "steps": "1. Understand the problem: Alice and Bob walk towards each other. The sum of the distances they cover until they meet will be equal to the initial distance separating them.\n2. Formulate the relationship: (Speed of Alice * Time) + (Speed of Bob * Time) = Total Distance.\n3. Substitute the given speeds: (4.57 km/hr * Time) + (4.16 km/hr * Time) = 178.04 km.\n4. Simplify the equation: (4.57 + 4.16) km/hr * Time = 178.04 km, which is 8.73 km/hr * Time = 178.04 km.\n5. Apply reverse reasoning by plugging in each given time option for 'Time' and calculating the total distance covered.\n   - Test 20.39 hours: 8.73 km/hr * 20.39 hours = 177.9987 km.\n   - Test 20.00 hours: 8.73 km/hr * 20.00 hours = 174.60 km.\n   - Test 19.80 hours: 8.73 km/hr * 19.80 hours = 172.854 km.\n   - Test 21.50 hours: 8.73 km/hr * 21.50 hours = 187.695 km.\n6. Compare the calculated total distances with the actual total distance of 178.04 km.\n   - For 20.39 hours, the calculated distance (177.9987 km) is very close to 178.04 km (difference = 0.0413 km).\n   - For 20.00 hours, the calculated distance (174.60 km) is significantly different from 178.04 km (difference = 3.44 km).\n   - For 19.80 hours, the calculated distance (172.854 km) is significantly different from 178.04 km (difference = 5.186 km).\n   - For 21.50 hours, the calculated distance (187.695 km) is significantly different from 178.04 km (difference = 9.655 km).\n7. The option that produces a total distance closest to 178.04 km is 20.39 hours, indicating it is the correct answer, likely due to rounding in the option.",
+      "answer": "20.39 hours",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "The generator_answer ('20.39 hours') matches solver_A_answer ('20.39 hours'), and also matches solver_B_answer ('20.39 hours'). All three answers are identical."
+    }
+  },
+  {
+    "question": {
+      "id": "d9cf37f0",
+      "domain": "Profit, Loss & Discount",
+      "story_text": "A shirt is marked at $773.69. The shopkeeper offers two successive discounts of 17.85% and 9.27%. What is the final selling price of the shirt?",
+      "options": {
+        "A": "$576.64",
+        "B": "$563.89",
+        "C": "$635.54",
+        "D": "$702.94"
+      },
+      "correct_option": "A",
+      "canonical_solution": "The marked price is $773.69. First discount is 17.85%. Price after first discount = 773.69 * (1 - 17.85/100) = 773.69 * 0.8215 = $635.539835. Second discount is 9.27%. Final selling price = 635.539835 * (1 - 9.27/100) = 635.539835 * 0.9073 = $576.6385759165. Rounded to two decimal places, the final selling price is $576.64.",
+      "generation_metadata": {
+        "template_used": "PLD_SD_002",
+        "variables_used": {
+          "marked_price": 773.69,
+          "discount1_percent": 17.85,
+          "discount2_percent": 9.27
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires two sequential steps of calculating a discount. First, the price after the initial discount must be calculated, and then the second discount is applied to that new price. This fits the definition of 'medium' difficulty, which involves '2 steps or requires combining 2 concepts'."
+    },
+    "solver_a": {
+      "equation_model": "Let MP be the marked price, D1 be the first discount percentage, D2 be the second discount percentage, and SP be the final selling price. The formula for the final selling price after two successive discounts is: SP = MP * (1 - D1/100) * (1 - D2/100)",
+      "derivation": "Given:\nMarked Price (MP) = $773.69\nFirst Discount (D1) = 17.85%\nSecond Discount (D2) = 9.27%\n\nFirst, calculate the price after the first discount:\nPrice_after_D1 = MP * (1 - D1/100)\nPrice_after_D1 = 773.69 * (1 - 17.85/100)\nPrice_after_D1 = 773.69 * (1 - 0.1785)\nPrice_after_D1 = 773.69 * 0.8215\nPrice_after_D1 = 635.539835\n\nNext, calculate the final selling price after the second discount, applying it to Price_after_D1:\nSP = Price_after_D1 * (1 - D2/100)\nSP = 635.539835 * (1 - 9.27/100)\nSP = 635.539835 * (1 - 0.0927)\nSP = 635.539835 * 0.9073\nSP = 576.6385759165\n\nRounding to two decimal places for currency:\nSP \u2248 $576.64",
+      "answer": "$576.64",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Reverse Reasoning with plug-in verification",
+      "steps": "The problem provides the marked price ($773.69) and two successive discounts (17.85% and 9.27%). We need to find the final selling price. Instead of calculating forward, we can use reverse reasoning by starting with each given option for the final selling price and working backward to see which one leads to the original marked price.\n\nLet the original marked price be MP = $773.69.\nLet the first discount be D1 = 17.85%, so the price factor after the first discount is (1 - 0.1785) = 0.8215.\nLet the second discount be D2 = 9.27%, so the price factor after the second discount is (1 - 0.0927) = 0.9073.\n\nIf FSP is the final selling price, then:\nFSP = MP * (1 - D1) * (1 - D2)\nFSP = MP * 0.8215 * 0.9073\n\nTo reverse this, we can find the MP from an FSP option:\nMP = FSP / (0.8215 * 0.9073)\nMP = FSP / 0.74534195\n\nNow, we test each option:\n\n1.  **For option $576.64:**\n    MP_calculated = 576.64 / 0.74534195 \n    MP_calculated = 773.690383...\n    This value is very close to the original marked price of $773.69.\n\n2.  **For option $563.89:**\n    MP_calculated = 563.89 / 0.74534195 \n    MP_calculated = 756.57865...\n    This is not $773.69.\n\n3.  **For option $635.54:**\n    MP_calculated = 635.54 / 0.74534195 \n    MP_calculated = 852.7915...\n    This is not $773.69.\n\n4.  **For option $702.94:**\n    MP_calculated = 702.94 / 0.74534195 \n    MP_calculated = 943.109...\n    This is not $773.69.\n\nComparing the calculated marked prices with the given marked price of $773.69, the option $576.64 yields a value ($773.690383...) that matches the original marked price when considering standard rounding conventions. Therefore, $576.64 is the correct final selling price.",
+      "answer": "$576.64",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "The generator's answer, solver A's answer, and solver B's answer are all identical."
+    }
+  },
+  {
+    "question": {
+      "id": "a0b2618b",
+      "domain": "Mixtures & Ratio",
+      "story_text": "A container holds 67 liters of pure milk. 5 liters of milk are removed and replaced with water. This process is repeated 3 more time(s). What is the final quantity of milk in the container?",
+      "options": {
+        "A": "49.13 liters",
+        "B": "53.09 liters",
+        "C": "47.00 liters",
+        "D": "50.50 liters"
+      },
+      "correct_option": "A",
+      "canonical_solution": "Initial volume of milk = 67 liters. Volume removed and replaced = 5 liters. The process is repeated 3 more times, meaning a total of 1 (initial) + 3 (more) = 4 repetitions. Using the formula for repeated replacement: Final Quantity = Initial Quantity * (1 - volume_replaced / total_volume)^n. Final Quantity = 67 * (1 - 5/67)^4 = 67 * (62/67)^4 = (62^4) / (67^3) = 14776336 / 300763 \u2248 49.12999 liters. Rounded to two decimal places, the final quantity of milk is 49.13 liters.",
+      "generation_metadata": {
+        "template_used": "MR_R_002",
+        "variables_used": {
+          "initial_volume": 67,
+          "replace_volume": 5,
+          "num_repetitions": 3
         },
         "method": "template"
       },
       "difficulty": "hard",
-      "difficulty_reason": "The problem requires calculating individual rates (1/13 and 1/11), then combining them (1/13 - 1/11 = -2/143). The crucial step that elevates its difficulty to 'hard' is the interpretation of the negative net rate. Students must understand that a negative net rate means the tank is emptying faster than it's filling, and therefore, it can never be filled under these conditions. This requires multi-step reasoning, including fractional arithmetic and a critical conceptual interpretation of the result, which goes beyond a simple two-step calculation to arrive at a numerical answer."
+      "difficulty_reason": "The problem requires multi-step reasoning and interpretation. First, the student must correctly interpret 'repeated 3 more time(s)' to determine the total number of repetitions (n = 1 initial + 3 more = 4). Second, they must recall and correctly apply the specific formula for repeated replacement in mixtures: Final Quantity = Initial Quantity * (1 - volume_removed / total_volume)^n. Third, the calculation involves exponents (power of 4) and fractions, making the arithmetic computationally intensive (e.g., calculating 62^4 and 67^3), which is beyond a simple arithmetic step."
     },
     "solver_a": {
-      "equation_model": "(1/13)t - (1/11)t = 1",
-      "derivation": "Let 't' be the time in hours it takes to fill the tank when both pipes are open simultaneously.\n\nPipe A fills the tank in 13 hours, so its filling rate is 1/13 tank per hour.\nPipe B empties the tank in 11 hours, so its emptying rate is 1/11 tank per hour.\n\nWhen both pipes are open, the net rate of change in the tank's volume is the filling rate minus the emptying rate:\nNet Rate = (Rate of Pipe A) - (Rate of Pipe B)\nNet Rate = (1/13) - (1/11)\n\nTo combine these fractions, find a common denominator, which is 13 * 11 = 143.\nNet Rate = (1 * 11) / (13 * 11) - (1 * 13) / (11 * 13)\nNet Rate = 11/143 - 13/143\nNet Rate = (11 - 13) / 143\nNet Rate = -2/143 tank per hour.\n\nThe equation to find the time 't' to fill the tank is:\n(Net Rate) * t = 1 (representing one full tank)\n(-2/143)t = 1\n\nNow, solve for 't':\nt = 1 / (-2/143)\nt = -143/2 hours\n\nA negative value for 't' indicates that the tank will never be filled under these conditions. The negative sign implies that the tank is emptying rather than filling. Since Pipe B empties the tank faster than Pipe A fills it (1/11 > 1/13), the net effect is that the tank will continuously empty. Therefore, it is impossible for the tank to be filled if it starts empty or partially full.",
-      "answer": "Cannot be filled",
+      "equation_model": "Final Quantity of Milk = Initial Volume * (1 - Volume Removed / Initial Volume)^n",
+      "derivation": "Let V_initial be the initial volume of milk, which is 67 liters.\nLet V_removed be the volume of milk removed and replaced with water in each step, which is 5 liters.\nThe process is repeated '3 more time(s)' after the initial removal and replacement. This means the total number of times the process occurs, n, is 1 (initial) + 3 (more) = 4.\n\nThe formula for the final quantity of a substance after repeated replacement is given by:\nFinal Quantity = V_initial * (1 - V_removed / V_initial)^n\n\nSubstitute the given values into the formula:\nFinal Quantity = 67 * (1 - 5 / 67)^4\n\nFirst, calculate the term inside the parenthesis:\n1 - 5 / 67 = (67 - 5) / 67 = 62 / 67\n\nNow, raise this fraction to the power of 4:\n(62 / 67)^4 = 62^4 / 67^4\n\nSo, the equation becomes:\nFinal Quantity = 67 * (62^4 / 67^4)\nFinal Quantity = 62^4 / 67^3\n\nCalculate the powers:\n62^4 = 14,776,336\n67^3 = 300,763\n\nNow, perform the division:\nFinal Quantity = 14,776,336 / 300,763\nFinal Quantity \u2248 49.1299999...\n\nRounding to two decimal places, the final quantity of milk is 49.13 liters.",
+      "answer": "49.13 liters",
       "confidence": 1.0
     },
     "solver_b": {
-      "method": "Logical Elimination by Rate Comparison",
-      "steps": "1. Identify the filling rate of Pipe A: Pipe A fills 1/13 of the tank per hour.\n2. Identify the emptying rate of Pipe B: Pipe B empties 1/11 of the tank per hour.\n3. Compare the two rates. To compare 1/13 and 1/11, we can observe that for two fractions with the same numerator (1), the fraction with the smaller denominator is larger. Thus, 1/11 > 1/13.\n4. Conclude the net effect: Since the emptying rate (1/11) is greater than the filling rate (1/13), the tank will empty faster than it fills when both pipes are open simultaneously. This means that if the tank starts empty, it will never get filled under these conditions.\n5. Evaluate the given options. Options suggesting a positive time (143/2 hours, 143/24 hours, 24/143 hours) imply that the tank can be filled. Our conclusion, however, is that it cannot be filled. Therefore, these options can be logically eliminated.\n6. The only option consistent with our conclusion is that the tank cannot be filled.",
-      "answer": "Cannot be filled",
+      "method": "Iterative Calculation",
+      "steps": "The problem describes a process where a certain volume of milk is removed and replaced with water, and this process is repeated multiple times. The total number of operations is 1 (initial removal and replacement) + 3 (more repetitions) = 4 operations. We will calculate the quantity of milk remaining after each operation.\n\nInitial quantity of pure milk = 67 liters.\nVolume removed and replaced in each step = 5 liters.\nTotal volume of the container = 67 liters.\n\nOperation 1:\n1. 5 liters of pure milk are removed. Milk remaining = 67 - 5 = 62 liters.\n2. 5 liters of water are added. The container now holds 62 liters of milk and 5 liters of water, totaling 67 liters.\n   Quantity of milk after Operation 1 = 62 liters.\n   Proportion of milk in the mixture = 62/67.\n\nOperation 2:\n1. 5 liters of the mixture are removed. The amount of milk removed is 5 liters * (Proportion of milk) = 5 * (62/67) liters.\n2. Milk remaining in the container = (Quantity of milk before removal) - (Milk removed)\n   = 62 - (5 * 62/67) = 62 * (1 - 5/67) = 62 * (62/67) = 3844 / 67 liters.\n3. 5 liters of water are added. The quantity of milk does not change with the addition of water.\n   Quantity of milk after Operation 2 = 3844 / 67 liters (approximately 57.3731 liters).\n   New proportion of milk = (3844/67) / 67 = 3844 / 67^2.\n\nOperation 3:\n1. 5 liters of the mixture are removed. The amount of milk removed is 5 * (New proportion of milk) = 5 * (3844 / 67^2) liters.\n2. Milk remaining in the container = (Quantity of milk before removal) - (Milk removed)\n   = (3844/67) - (5 * 3844 / 67^2) = (3844/67) * (1 - 5/67) = (3844/67) * (62/67) = (62^2/67) * (62/67) = 62^3 / 67^2 = 238328 / 4489 liters.\n3. 5 liters of water are added.\n   Quantity of milk after Operation 3 = 238328 / 4489 liters (approximately 53.0901 liters).\n   New proportion of milk = (238328/4489) / 67 = 238328 / 67^3.\n\nOperation 4:\n1. 5 liters of the mixture are removed. The amount of milk removed is 5 * (New proportion of milk) = 5 * (238328 / 67^3) liters.\n2. Milk remaining in the container = (Quantity of milk before removal) - (Milk removed)\n   = (238328 / 4489) - (5 * 238328 / 67^3) = (238328 / 4489) * (1 - 5/67) = (238328 / 4489) * (62/67) = (62^3 / 67^2) * (62/67) = 62^4 / 67^3 = 14776336 / 300763 liters.\n3. 5 liters of water are added.\n   Quantity of milk after Operation 4 = 14776336 / 300763 liters.\n\nCalculating the final value:\n14776336 / 300763 \u2248 49.12999996 liters.\n\nRounding to two decimal places, the final quantity of milk is 49.13 liters.",
+      "answer": "49.13 liters",
       "confidence": 1.0
     },
     "difficulty": "hard",
@@ -40,97 +133,7 @@
       "match_A": true,
       "match_B": true,
       "final_validation": "valid",
-      "reasoning": "All three answers (generator_answer, solver_A_answer, and solver_B_answer) are identical, each stating 'Cannot be filled'."
-    }
-  },
-  {
-    "question": {
-      "id": "1baf7610",
-      "domain": "Profit, Loss & Discount",
-      "story_text": "A bicycle was bought for $533.91. It was sold for $331.91. Calculate the profit or loss percentage.",
-      "options": {
-        "A": "37.84% Loss",
-        "B": "37.84% Profit",
-        "C": "61.12% Loss",
-        "D": "40.00% Profit"
-      },
-      "correct_option": "A",
-      "canonical_solution": "Cost Price (CP) = $533.91, Selling Price (SP) = $331.91. Since SP < CP, there is a loss. Loss = CP - SP = $533.91 - $331.91 = $202.00. Loss Percentage = (Loss / CP) * 100 = ($202.00 / $533.91) * 100 = 37.8397...% \u2248 37.84% Loss.",
-      "generation_metadata": {
-        "template_used": "PLD_001_BasicProfitLoss",
-        "variables_used": {
-          "item": "a bicycle",
-          "cost_price": 533.91,
-          "selling_price": 331.91
-        },
-        "method": "template"
-      },
-      "difficulty": "medium",
-      "difficulty_reason": "The problem requires two distinct steps: first, calculating the absolute loss (subtraction), and second, calculating the loss percentage using the formula (loss / cost price * 100). This fits the '2 steps' definition of a medium difficulty question."
-    },
-    "solver_a": {
-      "equation_model": "Let CP be the Cost Price and SP be the Selling Price.\nIf SP < CP, there is a Loss. Loss = CP - SP.\nLoss Percentage = (Loss / CP) * 100",
-      "derivation": "1. Identify the given values:\n   Cost Price (CP) = $533.91\n   Selling Price (SP) = $331.91\n\n2. Compare CP and SP to determine if there's a profit or loss:\n   Since $331.91 (SP) < $533.91 (CP), there is a loss.\n\n3. Calculate the amount of Loss:\n   Loss = CP - SP\n   Loss = $533.91 - $331.91\n   Loss = $202.00\n\n4. Calculate the Loss Percentage:\n   Loss Percentage = (Loss / CP) * 100\n   Loss Percentage = ($202.00 / $533.91) * 100\n   Loss Percentage = 0.378397194... * 100\n   Loss Percentage = 37.8397194...%\n\n5. Round the Loss Percentage to two decimal places:\n   Loss Percentage \\approx 37.84%",
-      "answer": "37.84% Loss",
-      "confidence": 1.0
-    },
-    "solver_b": {
-      "method": "Reverse reasoning and elimination logic",
-      "steps": "1. First, determine if the transaction resulted in a profit or a loss. The bicycle was bought for $533.91 (Cost Price) and sold for $331.91 (Selling Price). Since the Selling Price is less than the Cost Price ($331.91 < $533.91), there was a loss.\n2. Use this information to eliminate options that indicate a profit. This eliminates '37.84% Profit' and '40.00% Profit', leaving '37.84% Loss' and '61.12% Loss'.\n3. Next, use reverse reasoning (plug-in verification) for the remaining loss options.\n   - Test '37.84% Loss': If there was a 37.84% loss, the selling price would be (100% - 37.84%) = 62.16% of the cost price. Calculate 62.16% of $533.91: 0.6216 * 533.91 = $331.896696. This is approximately $331.90, which is very close to the given selling price of $331.91. The slight difference is due to rounding of the percentage.\n   - Test '61.12% Loss': If there was a 61.12% loss, the selling price would be (100% - 61.12%) = 38.88% of the cost price. Calculate 38.88% of $533.91: 0.3888 * 533.91 = $207.56. This is significantly different from the actual selling price of $331.91.\n4. Based on the reverse calculation, a 37.84% loss accurately reflects the selling price.",
-      "answer": "37.84% Loss",
-      "confidence": 1.0
-    },
-    "difficulty": "medium",
-    "validation": {
-      "match_A": true,
-      "match_B": true,
-      "final_validation": "valid",
-      "reasoning": "All three answers (generator_answer, solver_A_answer, and solver_B_answer) are identical: '37.84% Loss'."
-    }
-  },
-  {
-    "question": {
-      "id": "da4ee495",
-      "domain": "Profit, Loss & Discount",
-      "story_text": "a TV was bought for $162.24. It was sold for $739.22. Calculate the profit or loss percentage.",
-      "options": {
-        "A": "355.64% Profit",
-        "B": "78.05% Profit",
-        "C": "21.95% Loss",
-        "D": "455.64% Profit"
-      },
-      "correct_option": "A",
-      "canonical_solution": "Cost Price (CP) = $162.24\nSelling Price (SP) = $739.22\nSince SP > CP, there is a profit.\nProfit = SP - CP = $739.22 - $162.24 = $576.98\nProfit Percentage = (Profit / CP) * 100\nProfit Percentage = (576.98 / 162.24) * 100\nProfit Percentage \u2248 355.6398%\nRounded to two decimal places, the profit percentage is 355.64%.",
-      "generation_metadata": {
-        "template_used": "PLD_001_BasicProfitLoss",
-        "variables_used": {
-          "item": "a TV",
-          "cost_price": 162.24,
-          "selling_price": 739.22
-        },
-        "method": "template"
-      },
-      "difficulty": "medium",
-      "difficulty_reason": "The question requires two distinct steps: first, calculating the absolute profit by subtracting the cost price from the selling price (SP - CP), and second, calculating the profit percentage by dividing the profit by the cost price and multiplying by 100 ((Profit / CP) * 100). This aligns with the definition of 'medium' difficulty, which requires 2 steps or combining 2 concepts."
-    },
-    "solver_a": {
-      "equation_model": "Profit_Percentage = ((Selling_Price - Cost_Price) / Cost_Price) * 100",
-      "derivation": "1. Identify the Cost Price (CP) and Selling Price (SP).\n   CP = $162.24\n   SP = $739.22\n\n2. Determine if there is a profit or loss by comparing SP and CP.\n   Since SP ($739.22) > CP ($162.24), there is a profit.\n\n3. Calculate the profit amount.\n   Profit = SP - CP\n   Profit = $739.22 - $162.24\n   Profit = $576.98\n\n4. Calculate the profit percentage.\n   Profit Percentage = (Profit / CP) * 100\n   Profit Percentage = ($576.98 / $162.24) * 100\n   Profit Percentage = 3.556398 * 100\n   Profit Percentage = 355.6398%\n\n5. Round the profit percentage to two decimal places.\n   Profit Percentage \u2248 355.64%",
-      "answer": "355.64% Profit",
-      "confidence": 1.0
-    },
-    "solver_b": {
-      "method": "Plug-in verification (reverse reasoning with options)",
-      "steps": "1. First, determine if the transaction resulted in a profit or loss. The selling price ($739.22) is greater than the cost price ($162.24), indicating a profit. This eliminates any options suggesting a loss.\n2. We will use the formula that relates selling price, cost price, and profit percentage: Selling Price (SP) = Cost Price (CP) * (1 + Profit Percentage / 100).\n3. We will take potential profit percentage options and plug them into this formula with the given Cost Price ($162.24) to see which one results in the given Selling Price ($739.22).\n4. Let's test a hypothetical option of 355.64% profit:\n   SP = 162.24 * (1 + 355.64 / 100)\n   SP = 162.24 * (1 + 3.5564)\n   SP = 162.24 * 4.5564\n   SP = 739.215536\n5. This calculated selling price ($739.215536) is extremely close to the actual selling price ($739.22), with the minor difference attributed to rounding in the percentage. This confirms that 355.64% profit is the correct profit percentage.",
-      "answer": "355.64% Profit",
-      "confidence": 1.0
-    },
-    "difficulty": "medium",
-    "validation": {
-      "match_A": true,
-      "match_B": true,
-      "final_validation": "valid",
-      "reasoning": "Both solver_A_answer and solver_B_answer are identical to the generator_answer: '355.64% Profit'."
+      "reasoning": "Solver A's answer '49.13 liters' exactly matches the generator's answer '49.13 liters'. Solver B's answer '49.13 liters' also exactly matches the generator's answer '49.13 liters'. Since both solvers match, the final validation is valid."
     }
   }
 ]
