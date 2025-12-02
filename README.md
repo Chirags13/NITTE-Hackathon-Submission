@@ -15,27 +15,27 @@ This project automates the process of converting raw text or uploaded documents 
 Project Strucuture
     Team-JSS_Sharks/
     │
-    ├── app.py                     # Main Streamlit application
-    ├── accuracy_report.py         # Accuracy evaluation module
-    ├── test.py                    # Testing / debugging script
-    ├── requirements.txt           # Python dependencies
-    ├── README.md                  # Documentation (this file)
+    ├── app.py                       # Main Streamlit application
+    ├── accuracy_report.py           # Accuracy evaluation module
+    ├── test.py                      # Testing / debugging script
+    ├── requirements.txt             # Python dependencies
+    ├── README.md                    # Documentation
     │
-    ├──agents/                      # These agents work together to produce high-quality automated outputs
-    │   ├── orchestrator.py                
-    │   ├── generator_agent.py
-    │   ├── research_agent.py
-    │   ├── solver_agent_a.py
-    │   ├── solver_agent_b.py
-    │   ├── validator_agent.py
-    │   ├── difficulty_agent.py
+    ├── agents/                      # Multi-agent backend system
+    │   ├── orchestrator.py          # Controls and coordinates all agents
+    │   ├── generator_agent.py       # Generates raw MCQs
+    │   ├── research_agent.py        # Reads design rules and metadata
+    │   ├── solver_agent_a.py        # First solver agent (cross-checking)
+    │   ├── solver_agent_b.py        # Second solver agent (verification)
+    │   ├── validator_agent.py       # Validates final questions
+    │   └── difficulty_agent.py      # Predicts difficulty level
     │
-    ├── pages/                     # Streamlit multi-page system
+    ├── pages/                       # Streamlit multi-page interface
     │   ├── Quiz.py
     │   ├── Report.py
-    │   ├── Research_Summary.py
+    │   └── Research_Summary.py
     │
-    └── utils/                     # Helper modules
+    └── utils/                       # Helper + prompt modules
         ├── helpers.py
         ├── prompts.py
         └── validation.py
