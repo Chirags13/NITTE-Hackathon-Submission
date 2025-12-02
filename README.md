@@ -13,6 +13,7 @@ This project automates the process of converting raw text or uploaded documents 
     Built with Python, Streamlit, and modular helper functions.
 
 Project Strucuture
+```
     Team-JSS_Sharks/
     │
     ├── app.py                       # Main Streamlit application
@@ -39,7 +40,7 @@ Project Strucuture
         ├── helpers.py
         ├── prompts.py
         └── validation.py
-
+```
 How to Run
 
     1.Install dependencies
