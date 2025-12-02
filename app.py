@@ -174,7 +174,7 @@ questions = load_questions()
 # =============================================
 # MAIN HEADING
 # =============================================
-st.markdown('<div class="big-title">SELF-VALIDATING QUANT WORD PROBLEM GENERATOR & DEPLOYER</div>', unsafe_allow_html=True)
+st.markdown('<div class="big-title">SELF-VALIDATING QUANT WORD PROBLEM GENERATOR </div>', unsafe_allow_html=True)
 
 st.write("---")
 

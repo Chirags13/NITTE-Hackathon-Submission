@@ -1,41 +1,132 @@
 [
   {
     "question": {
-      "id": "25f0bb69",
+      "id": "28840431",
       "domain": "Time, Speed & Distance",
-      "story_text": "Alice and Bob start walking towards each other from two points 178.04 km apart. Alice walks at 4.57 km/hr and Bob walks at 4.16 km/hr. After how many hours will they meet?",
+      "story_text": "A cyclist maintains a constant speed of 25 km/h. How much distance will they cover in 3.5 hours?",
       "options": {
-        "A": "20.39 hours",
-        "B": "20.00 hours",
-        "C": "19.80 hours",
-        "D": "21.50 hours"
+        "A": "87.5 km",
+        "B": "85 km",
+        "C": "90 km",
+        "D": "82.5 km"
       },
       "correct_option": "A",
-      "canonical_solution": "When two objects move towards each other, their relative speed is the sum of their individual speeds. Relative Speed = Speed of Alice + Speed of Bob = 4.57 km/hr + 4.16 km/hr = 8.73 km/hr. The time taken for them to meet is given by Time = Total Distance / Relative Speed. Time = 178.04 km / 8.73 km/hr = 20.39404... hours. Rounded to two decimal places, they will meet after approximately 20.39 hours.",
+      "canonical_solution": "87.5 km",
       "generation_metadata": {
-        "template_used": "TSD_RS_002",
+        "template_used": "tsd_linear_basic",
         "variables_used": {
-          "person1": "Alice",
-          "person2": "Bob",
-          "distance_km": 178.04,
-          "speed1_kmph": 4.57,
-          "speed2_kmph": 4.16
+          "object_name": "cyclist",
+          "speed_kmph": 25,
+          "time_hours": 3.5
+        },
+        "method": "template"
+      },
+      "difficulty": "easy",
+      "difficulty_reason": "The problem requires a single formula application (Distance = Speed \u00d7 Time) and one arithmetic step (25 * 3.5). This fits the definition of 'easy'."
+    },
+    "solver_a": {
+      "equation_model": "Distance = Speed \u00d7 Time",
+      "derivation": "Given:\nSpeed (S) = 25 km/h\nTime (T) = 3.5 hours\n\nUsing the formula for distance:\nDistance (D) = S \u00d7 T\nD = 25 km/h \u00d7 3.5 hours\nD = 87.5 km",
+      "answer": "87.5 km",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Plug-in verification (Reverse Reasoning)",
+      "steps": "The problem states a cyclist's constant speed is 25 km/h and the time traveled is 3.5 hours. We need to find the total distance covered. Instead of directly calculating Distance = Speed \u00d7 Time, we will use reverse reasoning by testing each given distance option. For each option, we will calculate the implied speed using the formula Speed = Distance / Time, and check if it matches the given speed of 25 km/h.\n\n1.  Assume the first option (87.5 km) is the correct distance. Calculate the implied speed:\n    Implied Speed = 87.5 km / 3.5 hours = 25 km/h.\n    This matches the given speed of 25 km/h. Thus, 87.5 km is a consistent answer.\n\n2.  To confirm, let's briefly check other options:\n    -   If the distance were 85 km: Implied Speed = 85 km / 3.5 hours \u2248 24.29 km/h. This is not 25 km/h.\n    -   If the distance were 90 km: Implied Speed = 90 km / 3.5 hours \u2248 25.71 km/h. This is not 25 km/h.\n    -   If the distance were 82.5 km: Implied Speed = 82.5 km / 3.5 hours \u2248 23.57 km/h. This is not 25 km/h.\n\nOnly 87.5 km produces the correct speed when divided by the given time.",
+      "answer": "87.5 km",
+      "confidence": 1.0
+    },
+    "difficulty": "easy",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided an answer of '87.5 km', which is identical to the generator's answer in both numeric value and unit."
+    }
+  },
+  {
+    "question": {
+      "id": "551a75c3",
+      "domain": "Time, Speed & Distance",
+      "story_text": "Alice travels at a constant speed of 50 km/h. How much distance will it cover in 3.85 hours?",
+      "options": {
+        "A": "192.5 km",
+        "B": "190 km",
+        "C": "195 km",
+        "D": "188.5 km"
+      },
+      "correct_option": "A",
+      "canonical_solution": "192.5 km",
+      "generation_metadata": {
+        "template_used": "tsd_linear_basic",
+        "variables_used": {
+          "object_name": "Alice",
+          "speed_kmph": 50,
+          "time_hours": 3.85
+        },
+        "method": "template"
+      },
+      "difficulty": "easy",
+      "difficulty_reason": "The question requires the application of a single formula (Distance = Speed \u00d7 Time) and involves one arithmetic step (multiplication). This directly matches the definition of 'easy'."
+    },
+    "solver_a": {
+      "equation_model": "Let D be the distance covered, S be the speed, and T be the time taken. The relationship is given by the formula D = S \\times T.",
+      "derivation": "Given:\nSpeed (S) = 50 km/h\nTime (T) = 3.85 hours\n\nSubstitute the given values into the formula:\nD = 50 \\text{ km/h} \\times 3.85 \\text{ hours}\nD = 192.5 \\text{ km}",
+      "answer": "192.5 km",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Plug-in Verification / Reverse Reasoning",
+      "steps": "1. The problem provides Alice's constant speed (50 km/h) and the time she travels (3.85 hours). We need to find the total distance covered.\n2. Instead of directly calculating Distance = Speed \u00d7 Time, we will use the reverse reasoning approach by checking each potential distance from the given options.\n3. We know that Time = Distance / Speed. We will take each given distance option, divide it by the speed (50 km/h), and see which one results in the given travel time of 3.85 hours.\n4. Test the first distance option: If distance is 192.5 km, then Time = 192.5 km / 50 km/h = 3.85 hours.\n5. This calculated time (3.85 hours) exactly matches the given travel time (3.85 hours).\n6. Therefore, the distance of 192.5 km is the correct answer.",
+      "answer": "192.5 km",
+      "confidence": 1.0
+    },
+    "difficulty": "easy",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Solver A's answer '192.5 km' exactly matches the generator's answer '192.5 km'. Solver B's answer '192.5 km' also exactly matches the generator's answer '192.5 km'. Both numeric values and units are identical."
+    }
+  },
+  {
+    "question": {
+      "id": "642d08d6",
+      "domain": "Time, Speed & Distance",
+      "story_text": "Two Bobs, Alice and Bob, start from two points 295 km apart and move towards each other. Alice travels at 77 km/h and Bob travels at 69 km/h. After how many hours will they meet?",
+      "options": {
+        "A": "2.02 hours",
+        "B": "3.83 hours",
+        "C": "4.28 hours",
+        "D": "36.88 hours"
+      },
+      "correct_option": "A",
+      "canonical_solution": "The relative speed when Alice and Bob move towards each other is the sum of their speeds: 77 km/h + 69 km/h = 146 km/h. The time it takes for them to meet is the total distance divided by their relative speed: Time = 295 km / 146 km/h \u2248 2.02 hours.",
+      "generation_metadata": {
+        "template_used": "tsd_relative_speed_opposite",
+        "variables_used": {
+          "object_type": "Bob",
+          "object1_name": "Alice",
+          "object2_name": "Bob",
+          "distance_km": 295,
+          "speed1_kmph": 77,
+          "speed2_kmph": 69
         },
         "method": "template"
       },
       "difficulty": "medium",
-      "difficulty_reason": "The problem requires two distinct steps: first, calculating the relative speed by adding the individual speeds (combining the concept of relative speed), and second, using the standard Time = Distance / Speed formula to find the meeting time. This aligns with the '2 steps or requires combining 2 concepts' definition for a 'medium' difficulty question."
+      "difficulty_reason": "The problem requires two main steps: first, calculating the relative speed of the two individuals by adding their individual speeds (77 km/h + 69 km/h = 146 km/h); second, using the calculated relative speed to find the time it takes for them to meet (Time = Distance / Relative Speed = 295 km / 146 km/h). This involves combining two concepts (relative speed for objects moving towards each other and the basic Time = Distance/Speed formula) and performing two arithmetic steps, which aligns with the definition of 'medium' difficulty."
     },
     "solver_a": {
-      "equation_model": "Let D be the total distance between Alice and Bob, S_A be Alice's speed, S_B be Bob's speed, and T be the time until they meet. Since they are walking towards each other, their relative speed is the sum of their individual speeds. The total distance covered by both in time T is D. Therefore, the equation model is D = (S_A + S_B) * T, which can be rearranged to T = D / (S_A + S_B).",
-      "derivation": "Given:\nTotal distance (D) = 178.04 km\nAlice's speed (S_A) = 4.57 km/hr\nBob's speed (S_B) = 4.16 km/hr\n\nStep 1: Calculate their relative speed (S_relative). When two objects move towards each other, their relative speed is the sum of their individual speeds.\nS_relative = S_A + S_B\nS_relative = 4.57 km/hr + 4.16 km/hr\nS_relative = 8.73 km/hr\n\nStep 2: Calculate the time (T) it takes for them to meet using the formula Time = Distance / Speed.\nT = D / S_relative\nT = 178.04 km / 8.73 km/hr\nT = 20.394043527949596 hours\n\nStep 3: Round the result to two decimal places.\nT \\approx 20.39 hours",
-      "answer": "20.39 hours",
+      "equation_model": "Let D be the total distance between Alice and Bob, S_A be Alice's speed, S_B be Bob's speed, and t be the time in hours until they meet. Since they are moving towards each other, their relative speed is the sum of their individual speeds. The total distance covered by both combined until they meet is equal to the initial distance between them. Therefore, the equation is: D = (S_A + S_B) * t",
+      "derivation": "Given:\nD = 295 km\nS_A = 77 km/h\nS_B = 69 km/h\n\nSubstitute the given values into the equation model:\n295 = (77 + 69) * t\n\nFirst, calculate the sum of their speeds (relative speed):\n77 + 69 = 146 km/h\n\nNow, the equation becomes:\n295 = 146 * t\n\nTo solve for t, divide both sides by 146:\nt = 295 / 146\n\nCalculate the value of t:\nt \u2248 2.0205479 hours",
+      "answer": "2.02 hours",
       "confidence": 1.0
     },
     "solver_b": {
-      "method": "Reverse Reasoning (Plug-in Verification)",
-      "steps": "1. Understand the problem: Alice and Bob walk towards each other. The sum of the distances they cover until they meet will be equal to the initial distance separating them.\n2. Formulate the relationship: (Speed of Alice * Time) + (Speed of Bob * Time) = Total Distance.\n3. Substitute the given speeds: (4.57 km/hr * Time) + (4.16 km/hr * Time) = 178.04 km.\n4. Simplify the equation: (4.57 + 4.16) km/hr * Time = 178.04 km, which is 8.73 km/hr * Time = 178.04 km.\n5. Apply reverse reasoning by plugging in each given time option for 'Time' and calculating the total distance covered.\n   - Test 20.39 hours: 8.73 km/hr * 20.39 hours = 177.9987 km.\n   - Test 20.00 hours: 8.73 km/hr * 20.00 hours = 174.60 km.\n   - Test 19.80 hours: 8.73 km/hr * 19.80 hours = 172.854 km.\n   - Test 21.50 hours: 8.73 km/hr * 21.50 hours = 187.695 km.\n6. Compare the calculated total distances with the actual total distance of 178.04 km.\n   - For 20.39 hours, the calculated distance (177.9987 km) is very close to 178.04 km (difference = 0.0413 km).\n   - For 20.00 hours, the calculated distance (174.60 km) is significantly different from 178.04 km (difference = 3.44 km).\n   - For 19.80 hours, the calculated distance (172.854 km) is significantly different from 178.04 km (difference = 5.186 km).\n   - For 21.50 hours, the calculated distance (187.695 km) is significantly different from 178.04 km (difference = 9.655 km).\n7. The option that produces a total distance closest to 178.04 km is 20.39 hours, indicating it is the correct answer, likely due to rounding in the option.",
-      "answer": "20.39 hours",
+      "method": "Plug-in verification / Reverse reasoning",
+      "steps": "1. Understand the problem: Alice and Bob start 295 km apart and move towards each other. We need to find the time it takes for them to meet. When they meet, the sum of the distances each has traveled must equal the initial distance separating them.\n2. Formulate the relationship: Let 't' be the time in hours. The distance Alice travels is (Alice's speed * t) and the distance Bob travels is (Bob's speed * t). So, (77 km/h * t) + (69 km/h * t) = 295 km.\n3. Use plug-in verification by substituting each given option for 't' into the equation and checking which one satisfies the condition.\n   - Test 2.02 hours:\n     Distance by Alice = 77 km/h * 2.02 hours = 155.54 km\n     Distance by Bob = 69 km/h * 2.02 hours = 139.38 km\n     Total distance = 155.54 km + 139.38 km = 294.92 km. This is very close to 295 km.\n   - Test 3.83 hours:\n     Distance by Alice = 77 km/h * 3.83 hours = 294.91 km\n     Distance by Bob = 69 km/h * 3.83 hours = 264.27 km\n     Total distance = 294.91 km + 264.27 km = 559.18 km. This is too high.\n   - Test 4.28 hours:\n     Distance by Alice = 77 km/h * 4.28 hours = 330.16 km\n     Distance by Bob = 69 km/h * 4.28 hours = 295.32 km\n     Total distance = 330.16 km + 295.32 km = 625.48 km. This is too high.\n   - Test 36.88 hours:\n     Distance by Alice = 77 km/h * 36.88 hours = 2849.76 km\n     Distance by Bob = 69 km/h * 36.88 hours = 2548.92 km\n     Total distance = 2849.76 km + 2548.92 km = 5398.68 km. This is much too high.\n4. Conclude that 2.02 hours is the correct answer, as it results in a total distance covered that is approximately equal to the initial distance apart (295 km). The slight difference (294.92 km vs 295 km) is due to rounding in the given option.",
+      "answer": "2.02 hours",
       "confidence": 1.0
     },
     "difficulty": "medium",
@@ -43,44 +134,44 @@
       "match_A": true,
       "match_B": true,
       "final_validation": "valid",
-      "reasoning": "The generator_answer ('20.39 hours') matches solver_A_answer ('20.39 hours'), and also matches solver_B_answer ('20.39 hours'). All three answers are identical."
+      "reasoning": "Both Solver A and Solver B provided the exact same numeric value and unit ('2.02 hours') as the generator answer. There are no discrepancies in numbers, units, or formatting, making them perfect matches."
     }
   },
   {
     "question": {
-      "id": "d9cf37f0",
+      "id": "d7157176",
       "domain": "Profit, Loss & Discount",
-      "story_text": "A shirt is marked at $773.69. The shopkeeper offers two successive discounts of 17.85% and 9.27%. What is the final selling price of the shirt?",
+      "story_text": "An item is marked at $7819. A customer gets successive discounts of 20% and 6%. What is the final selling price of the item?",
       "options": {
-        "A": "$576.64",
-        "B": "$563.89",
-        "C": "$635.54",
-        "D": "$702.94"
+        "A": "$5879.89",
+        "B": "$6255.20",
+        "C": "$5786.06",
+        "D": "$5869.89"
       },
       "correct_option": "A",
-      "canonical_solution": "The marked price is $773.69. First discount is 17.85%. Price after first discount = 773.69 * (1 - 17.85/100) = 773.69 * 0.8215 = $635.539835. Second discount is 9.27%. Final selling price = 635.539835 * (1 - 9.27/100) = 635.539835 * 0.9073 = $576.6385759165. Rounded to two decimal places, the final selling price is $576.64.",
+      "canonical_solution": "The marked price (MP) is $7819. The first discount is 20%. Price after the first discount = $7819 * (1 - 20/100) = $7819 * 0.80 = $6255.20$. The second discount is 6% applied to this discounted price. Final selling price (SP) = $6255.20 * (1 - 6/100) = $6255.20 * 0.94 = $5879.888$. Rounding to two decimal places, the final selling price is $5879.89$.",
       "generation_metadata": {
-        "template_used": "PLD_SD_002",
+        "template_used": "pld_successive_discount",
         "variables_used": {
-          "marked_price": 773.69,
-          "discount1_percent": 17.85,
-          "discount2_percent": 9.27
+          "marked_price": 7819,
+          "discount1_percent": 20,
+          "discount2_percent": 6
         },
         "method": "template"
       },
       "difficulty": "medium",
-      "difficulty_reason": "The problem requires two sequential steps of calculating a discount. First, the price after the initial discount must be calculated, and then the second discount is applied to that new price. This fits the definition of 'medium' difficulty, which involves '2 steps or requires combining 2 concepts'."
+      "difficulty_reason": "The problem requires two sequential calculation steps: first, applying a 20% discount to the marked price, and then applying a 6% discount to the new discounted price. This aligns with the '2 steps' criterion for medium difficulty."
     },
     "solver_a": {
-      "equation_model": "Let MP be the marked price, D1 be the first discount percentage, D2 be the second discount percentage, and SP be the final selling price. The formula for the final selling price after two successive discounts is: SP = MP * (1 - D1/100) * (1 - D2/100)",
-      "derivation": "Given:\nMarked Price (MP) = $773.69\nFirst Discount (D1) = 17.85%\nSecond Discount (D2) = 9.27%\n\nFirst, calculate the price after the first discount:\nPrice_after_D1 = MP * (1 - D1/100)\nPrice_after_D1 = 773.69 * (1 - 17.85/100)\nPrice_after_D1 = 773.69 * (1 - 0.1785)\nPrice_after_D1 = 773.69 * 0.8215\nPrice_after_D1 = 635.539835\n\nNext, calculate the final selling price after the second discount, applying it to Price_after_D1:\nSP = Price_after_D1 * (1 - D2/100)\nSP = 635.539835 * (1 - 9.27/100)\nSP = 635.539835 * (1 - 0.0927)\nSP = 635.539835 * 0.9073\nSP = 576.6385759165\n\nRounding to two decimal places for currency:\nSP \u2248 $576.64",
-      "answer": "$576.64",
+      "equation_model": "Let MP be the marked price, D1 be the first discount rate (as a decimal), and D2 be the second discount rate (as a decimal). The final selling price (SP) after successive discounts is calculated using the formula: SP = MP * (1 - D1) * (1 - D2)",
+      "derivation": "1. Identify the given values:\n   Marked Price (MP) = $7819\n   First Discount Rate (D1) = 20% = 0.20\n   Second Discount Rate (D2) = 6% = 0.06\n\n2. Apply the first discount:\n   Price after D1 = MP * (1 - D1)\n   Price after D1 = $7819 * (1 - 0.20)\n   Price after D1 = $7819 * 0.80\n   Price after D1 = $6255.20\n\n3. Apply the second discount to the price after the first discount:\n   Final Selling Price (SP) = (Price after D1) * (1 - D2)\n   Final Selling Price (SP) = $6255.20 * (1 - 0.06)\n   Final Selling Price (SP) = $6255.20 * 0.94\n   Final Selling Price (SP) = $5879.888\n\n4. Round the final selling price to two decimal places:\n   Final Selling Price (SP) = $5879.89",
+      "answer": "5879.89",
       "confidence": 1.0
     },
     "solver_b": {
-      "method": "Reverse Reasoning with plug-in verification",
-      "steps": "The problem provides the marked price ($773.69) and two successive discounts (17.85% and 9.27%). We need to find the final selling price. Instead of calculating forward, we can use reverse reasoning by starting with each given option for the final selling price and working backward to see which one leads to the original marked price.\n\nLet the original marked price be MP = $773.69.\nLet the first discount be D1 = 17.85%, so the price factor after the first discount is (1 - 0.1785) = 0.8215.\nLet the second discount be D2 = 9.27%, so the price factor after the second discount is (1 - 0.0927) = 0.9073.\n\nIf FSP is the final selling price, then:\nFSP = MP * (1 - D1) * (1 - D2)\nFSP = MP * 0.8215 * 0.9073\n\nTo reverse this, we can find the MP from an FSP option:\nMP = FSP / (0.8215 * 0.9073)\nMP = FSP / 0.74534195\n\nNow, we test each option:\n\n1.  **For option $576.64:**\n    MP_calculated = 576.64 / 0.74534195 \n    MP_calculated = 773.690383...\n    This value is very close to the original marked price of $773.69.\n\n2.  **For option $563.89:**\n    MP_calculated = 563.89 / 0.74534195 \n    MP_calculated = 756.57865...\n    This is not $773.69.\n\n3.  **For option $635.54:**\n    MP_calculated = 635.54 / 0.74534195 \n    MP_calculated = 852.7915...\n    This is not $773.69.\n\n4.  **For option $702.94:**\n    MP_calculated = 702.94 / 0.74534195 \n    MP_calculated = 943.109...\n    This is not $773.69.\n\nComparing the calculated marked prices with the given marked price of $773.69, the option $576.64 yields a value ($773.690383...) that matches the original marked price when considering standard rounding conventions. Therefore, $576.64 is the correct final selling price.",
-      "answer": "$576.64",
+      "method": "Calculating the effective single discount percentage and applying it.",
+      "steps": "1. Identify the marked price (MP) and the two successive discount percentages. The marked price is $7819. The first discount is 20%, and the second discount is 6%.\n\n2. Determine the percentage of the original price that is equivalent to the first discount. The first discount is 20% of the marked price.\n\n3. Determine the percentage of the original price that is equivalent to the second discount. The second discount of 6% is applied to the price *after* the first 20% discount. This means the 6% discount is applied to 80% (100% - 20%) of the original marked price. So, the effective second discount percentage relative to the original marked price is 6% of 80% = 0.06 * 0.80 = 0.048 or 4.8%.\n\n4. Calculate the total effective discount percentage by adding the two effective discount percentages (both relative to the original marked price).\n   Total Effective Discount Percentage = 20% + 4.8% = 24.8% (or 0.248 as a decimal).\n\n5. Calculate the final selling price by applying this total effective discount to the marked price. The final selling price will be (1 - Total Effective Discount Percentage) multiplied by the Marked Price.\n   Final Selling Price = $7819 * (1 - 0.248)\n   Final Selling Price = $7819 * 0.752\n\n6. Perform the multiplication to find the final selling price.\n   $7819 * 0.752 = $5879.888\n\n7. Round the final selling price to two decimal places for currency.\n   Final Selling Price = $5879.89",
+      "answer": "$5879.89",
       "confidence": 1.0
     },
     "difficulty": "medium",
@@ -88,44 +179,101 @@
       "match_A": true,
       "match_B": true,
       "final_validation": "valid",
-      "reasoning": "The generator's answer, solver A's answer, and solver B's answer are all identical."
+      "reasoning": "Solver A's numeric value (5879.89) exactly matches the generator's numeric value (5879.89). Solver A omits the '$' unit, which is allowed as a tolerant variation (solver answers missing units if the numeric value matches). Solver B's answer ('$5879.89') is an exact match to the generator's answer, including both the numeric value and the unit."
     }
   },
   {
     "question": {
-      "id": "a0b2618b",
-      "domain": "Mixtures & Ratio",
-      "story_text": "A container holds 67 liters of pure milk. 5 liters of milk are removed and replaced with water. This process is repeated 3 more time(s). What is the final quantity of milk in the container?",
+      "id": "87babefe",
+      "domain": "Pipes & Cisterns",
+      "story_text": "Pipe A can fill a tank in 16 hours. Pipe B can empty the same tank in 28 hours. If both pipes are opened simultaneously, in how many hours will the tank be filled?",
       "options": {
-        "A": "49.13 liters",
-        "B": "53.09 liters",
-        "C": "47.00 liters",
-        "D": "50.50 liters"
+        "A": "112/11 hours",
+        "B": "12 hours",
+        "C": "112/3 hours",
+        "D": "44 hours"
+      },
+      "correct_option": "C",
+      "canonical_solution": "The filling rate of Pipe A is 1/16 tank per hour. The emptying rate of Pipe B is 1/28 tank per hour. When both pipes are opened simultaneously, the net filling rate is (1/16) - (1/28). To find a common denominator, we use LCM(16, 28) = 112. So, the net rate = (7/112) - (4/112) = 3/112 tank per hour. The time taken to fill the tank is the reciprocal of the net filling rate, which is 1 / (3/112) = 112/3 hours.",
+      "generation_metadata": {
+        "template_used": "pc_inlet_outlet",
+        "variables_used": {
+          "timeA_hours": 16,
+          "timeB_hours": 28
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires combining two concepts: first, understanding individual filling/emptying rates (rate = 1/time) for each pipe, and second, calculating the net rate when both pipes operate simultaneously (subtracting the emptying rate from the filling rate). This involves performing fraction subtraction (finding LCM, then subtracting) and finally taking the reciprocal to find the total time. This constitutes more than a single arithmetic step or formula, fitting the definition of 'medium' as it involves at least two conceptual steps and subsequent arithmetic."
+    },
+    "solver_a": {
+      "equation_model": "Let T be the time taken to fill the tank when both pipes are open. Let t_A be the time taken for Pipe A to fill the tank alone, and t_B be the time taken for Pipe B to empty the tank alone. The combined rate of filling is the difference between the filling rate of Pipe A and the emptying rate of Pipe B. The time taken to fill the tank is the reciprocal of this net rate.\n\nRate of Pipe A = 1/t_A\nRate of Pipe B = 1/t_B\nNet Rate = (1/t_A) - (1/t_B)\nTime T = 1 / (Net Rate)\n\nTherefore, the equation model is: T = 1 / ((1/t_A) - (1/t_B))",
+      "derivation": "1. Identify the given times for each pipe:\n   Time for Pipe A to fill (t_A) = 16 hours\n   Time for Pipe B to empty (t_B) = 28 hours\n\n2. Determine the individual rates of each pipe:\n   Rate of Pipe A (filling) = 1/t_A = 1/16 tank per hour\n   Rate of Pipe B (emptying) = 1/t_B = 1/28 tank per hour\n\n3. Calculate the net filling rate when both pipes are open simultaneously. Since Pipe A fills and Pipe B empties, the net rate is the difference between their rates:\n   Net Rate = (Rate of Pipe A) - (Rate of Pipe B)\n   Net Rate = 1/16 - 1/28\n\n4. To subtract the fractions, find the least common multiple (LCM) of the denominators 16 and 28.\n   Prime factorization of 16 = 2^4\n   Prime factorization of 28 = 2^2 * 7\n   LCM(16, 28) = 2^4 * 7 = 16 * 7 = 112.\n\n5. Convert the fractions to have the common denominator and perform the subtraction:\n   1/16 = (1 * 7) / (16 * 7) = 7/112\n   1/28 = (1 * 4) / (28 * 4) = 4/112\n   Net Rate = 7/112 - 4/112 = (7 - 4) / 112 = 3/112 tank per hour.\n\n6. The time taken to fill the tank (T) is the reciprocal of the net filling rate:\n   T = 1 / (Net Rate)\n   T = 1 / (3/112)\n   T = 112/3 hours.",
+      "answer": "112/3 hours",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Plug-in verification / Reverse reasoning",
+      "steps": "1. Understand the problem: Pipe A fills, Pipe B empties. We need to find the total time to fill the tank when both are open simultaneously.\n2. Formulate the equation based on rates: Let T be the time taken to fill the tank. In T hours, Pipe A fills T/16 of the tank and Pipe B empties T/28 of the tank. For the tank to be full, the net amount filled must be 1 (whole tank). So, T/16 - T/28 = 1.\n3. Test each given option by plugging the value of T into the equation T/16 - T/28 and checking if the result is 1.\n   - For T = 112/11 hours:\n     (112/11)/16 - (112/11)/28 = 112/(11*16) - 112/(11*28) = 7/11 - 4/11 = 3/11. This is not 1.\n   - For T = 12 hours:\n     12/16 - 12/28 = 3/4 - 3/7 = (21-12)/28 = 9/28. This is not 1.\n   - For T = 112/3 hours:\n     (112/3)/16 - (112/3)/28 = 112/(3*16) - 112/(3*28) = 7/3 - 4/3 = 3/3 = 1. This is correct.\n   - For T = 44 hours:\n     44/16 - 44/28 = 11/4 - 11/7 = (77-44)/28 = 33/28. This is not 1.\n4. The option that satisfies the equation is 112/3 hours.",
+      "answer": "112/3 hours",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided an answer of '112/3 hours', which is identical to the '112/3 hours' provided by the generator. The numeric value and the unit both match perfectly without any discrepancies or variations."
+    }
+  },
+  {
+    "question": {
+      "id": "c1f7a2d9",
+      "domain": "Mixtures & Ratio",
+      "story_text": "A container holds 80 liters of a milk and water mixture in the ratio 7:3. If 16 liters of the mixture are drawn out and replaced with 16 liters of water, what is the new ratio of milk to water in the container?",
+      "options": {
+        "A": "14:11",
+        "B": "7:5",
+        "C": "11:14",
+        "D": "5:7"
       },
       "correct_option": "A",
-      "canonical_solution": "Initial volume of milk = 67 liters. Volume removed and replaced = 5 liters. The process is repeated 3 more times, meaning a total of 1 (initial) + 3 (more) = 4 repetitions. Using the formula for repeated replacement: Final Quantity = Initial Quantity * (1 - volume_replaced / total_volume)^n. Final Quantity = 67 * (1 - 5/67)^4 = 67 * (62/67)^4 = (62^4) / (67^3) = 14776336 / 300763 \u2248 49.12999 liters. Rounded to two decimal places, the final quantity of milk is 49.13 liters.",
+      "canonical_solution": "1. Initial total parts in the mixture = 7 (milk) + 3 (water) = 10 parts.\n2. Initial quantity of milk = (7/10) * 80 liters = 56 liters.\n3. Initial quantity of water = (3/10) * 80 liters = 24 liters.\n4. When 16 liters of the mixture are drawn out, the ratio of milk to water in the removed quantity is also 7:3.\n5. Amount of milk removed = (7/10) * 16 liters = 11.2 liters.\n6. Amount of water removed = (3/10) * 16 liters = 4.8 liters.\n7. Remaining milk in the container = 56 - 11.2 = 44.8 liters.\n8. Remaining water in the container = 24 - 4.8 = 19.2 liters.\n9. Now, 16 liters of water are added to the mixture.\n10. New quantity of milk = 44.8 liters.\n11. New quantity of water = 19.2 + 16 = 35.2 liters.\n12. The new ratio of milk to water = 44.8 : 35.2.\n13. To simplify the ratio, multiply both sides by 10 to remove decimals: 448 : 352.\n14. Divide both sides by their greatest common divisor (16): (448/16) : (352/16) = 28 : 22.\n15. Further simplify by dividing by 2: 14 : 11.",
       "generation_metadata": {
-        "template_used": "MR_R_002",
+        "template_used": "mr_draw_replace_water",
         "variables_used": {
-          "initial_volume": 67,
-          "replace_volume": 5,
-          "num_repetitions": 3
+          "initial_volume": 80,
+          "initial_milk_ratio": 7,
+          "initial_water_ratio": 3,
+          "drawn_amount": 16,
+          "replaced_liquid": "water",
+          "replaced_amount": 16
         },
         "method": "template"
       },
       "difficulty": "hard",
-      "difficulty_reason": "The problem requires multi-step reasoning and interpretation. First, the student must correctly interpret 'repeated 3 more time(s)' to determine the total number of repetitions (n = 1 initial + 3 more = 4). Second, they must recall and correctly apply the specific formula for repeated replacement in mixtures: Final Quantity = Initial Quantity * (1 - volume_removed / total_volume)^n. Third, the calculation involves exponents (power of 4) and fractions, making the arithmetic computationally intensive (e.g., calculating 62^4 and 67^3), which is beyond a simple arithmetic step."
+      "difficulty_reason": "The problem requires multi-step reasoning and combines several concepts. It involves calculating initial quantities based on a ratio, understanding how components are removed when a mixture is drawn out, performing subtraction for remaining quantities, adding a new component (water), and finally forming and simplifying a new ratio. This goes beyond two steps or combining two concepts, fitting the definition of 'hard'."
     },
     "solver_a": {
-      "equation_model": "Final Quantity of Milk = Initial Volume * (1 - Volume Removed / Initial Volume)^n",
-      "derivation": "Let V_initial be the initial volume of milk, which is 67 liters.\nLet V_removed be the volume of milk removed and replaced with water in each step, which is 5 liters.\nThe process is repeated '3 more time(s)' after the initial removal and replacement. This means the total number of times the process occurs, n, is 1 (initial) + 3 (more) = 4.\n\nThe formula for the final quantity of a substance after repeated replacement is given by:\nFinal Quantity = V_initial * (1 - V_removed / V_initial)^n\n\nSubstitute the given values into the formula:\nFinal Quantity = 67 * (1 - 5 / 67)^4\n\nFirst, calculate the term inside the parenthesis:\n1 - 5 / 67 = (67 - 5) / 67 = 62 / 67\n\nNow, raise this fraction to the power of 4:\n(62 / 67)^4 = 62^4 / 67^4\n\nSo, the equation becomes:\nFinal Quantity = 67 * (62^4 / 67^4)\nFinal Quantity = 62^4 / 67^3\n\nCalculate the powers:\n62^4 = 14,776,336\n67^3 = 300,763\n\nNow, perform the division:\nFinal Quantity = 14,776,336 / 300,763\nFinal Quantity \u2248 49.1299999...\n\nRounding to two decimal places, the final quantity of milk is 49.13 liters.",
-      "answer": "49.13 liters",
+      "equation_model": {
+        "initial_milk": "M_initial = (R_milk / (R_milk + R_water)) * V_total",
+        "initial_water": "W_initial = (R_water / (R_milk + R_water)) * V_total",
+        "milk_removed": "M_removed = (R_milk / (R_milk + R_water)) * V_drawn",
+        "water_removed": "W_removed = (R_water / (R_milk + R_water)) * V_drawn",
+        "milk_after_drawing": "M_after_drawing = M_initial - M_removed",
+        "water_after_drawing": "W_after_drawing = W_initial - W_removed",
+        "milk_final": "M_final = M_after_drawing",
+        "water_final": "W_final = W_after_drawing + V_added_water",
+        "final_ratio": "M_final : W_final"
+      },
+      "derivation": "1. **Identify initial quantities:**\n   The container holds 80 liters of milk and water in the ratio 7:3.\n   Let R_milk = 7 and R_water = 3.\n   Total ratio parts = R_milk + R_water = 7 + 3 = 10.\n   Initial quantity of milk (M_initial) = (7/10) * 80 liters = 56 liters.\n   Initial quantity of water (W_initial) = (3/10) * 80 liters = 24 liters.\n\n2. **Calculate quantities removed when 16 liters of mixture are drawn out:**\n   When 16 liters of the mixture are drawn out, the components are removed in the same ratio (7:3).\n   Amount of milk removed (M_removed) = (7/10) * 16 liters = 11.2 liters.\n   Amount of water removed (W_removed) = (3/10) * 16 liters = 4.8 liters.\n\n3. **Calculate remaining quantities after drawing out the mixture:**\n   Remaining milk (M_after_drawing) = M_initial - M_removed = 56 liters - 11.2 liters = 44.8 liters.\n   Remaining water (W_after_drawing) = W_initial - W_removed = 24 liters - 4.8 liters = 19.2 liters.\n\n4. **Calculate quantities after adding 16 liters of water:**\n   16 liters of water are added back to the container.\n   New quantity of milk (M_final) = M_after_drawing = 44.8 liters (as only water was added).\n   New quantity of water (W_final) = W_after_drawing + 16 liters = 19.2 liters + 16 liters = 35.2 liters.\n\n5. **Determine the new ratio of milk to water:**\n   The new ratio of milk to water is M_final : W_final = 44.8 : 35.2.\n   To simplify the ratio, multiply both sides by 10 to remove decimals: 448 : 352.\n   Find the greatest common divisor (GCD) to simplify. Both numbers are divisible by 16:\n   448 / 16 = 28\n   352 / 16 = 22\n   So, the ratio is 28 : 22.\n   Both numbers are further divisible by 2:\n   28 / 2 = 14\n   22 / 2 = 11\n   The simplified new ratio is 14 : 11.",
+      "answer": "14:11",
       "confidence": 1.0
     },
     "solver_b": {
-      "method": "Iterative Calculation",
-      "steps": "The problem describes a process where a certain volume of milk is removed and replaced with water, and this process is repeated multiple times. The total number of operations is 1 (initial removal and replacement) + 3 (more repetitions) = 4 operations. We will calculate the quantity of milk remaining after each operation.\n\nInitial quantity of pure milk = 67 liters.\nVolume removed and replaced in each step = 5 liters.\nTotal volume of the container = 67 liters.\n\nOperation 1:\n1. 5 liters of pure milk are removed. Milk remaining = 67 - 5 = 62 liters.\n2. 5 liters of water are added. The container now holds 62 liters of milk and 5 liters of water, totaling 67 liters.\n   Quantity of milk after Operation 1 = 62 liters.\n   Proportion of milk in the mixture = 62/67.\n\nOperation 2:\n1. 5 liters of the mixture are removed. The amount of milk removed is 5 liters * (Proportion of milk) = 5 * (62/67) liters.\n2. Milk remaining in the container = (Quantity of milk before removal) - (Milk removed)\n   = 62 - (5 * 62/67) = 62 * (1 - 5/67) = 62 * (62/67) = 3844 / 67 liters.\n3. 5 liters of water are added. The quantity of milk does not change with the addition of water.\n   Quantity of milk after Operation 2 = 3844 / 67 liters (approximately 57.3731 liters).\n   New proportion of milk = (3844/67) / 67 = 3844 / 67^2.\n\nOperation 3:\n1. 5 liters of the mixture are removed. The amount of milk removed is 5 * (New proportion of milk) = 5 * (3844 / 67^2) liters.\n2. Milk remaining in the container = (Quantity of milk before removal) - (Milk removed)\n   = (3844/67) - (5 * 3844 / 67^2) = (3844/67) * (1 - 5/67) = (3844/67) * (62/67) = (62^2/67) * (62/67) = 62^3 / 67^2 = 238328 / 4489 liters.\n3. 5 liters of water are added.\n   Quantity of milk after Operation 3 = 238328 / 4489 liters (approximately 53.0901 liters).\n   New proportion of milk = (238328/4489) / 67 = 238328 / 67^3.\n\nOperation 4:\n1. 5 liters of the mixture are removed. The amount of milk removed is 5 * (New proportion of milk) = 5 * (238328 / 67^3) liters.\n2. Milk remaining in the container = (Quantity of milk before removal) - (Milk removed)\n   = (238328 / 4489) - (5 * 238328 / 67^3) = (238328 / 4489) * (1 - 5/67) = (238328 / 4489) * (62/67) = (62^3 / 67^2) * (62/67) = 62^4 / 67^3 = 14776336 / 300763 liters.\n3. 5 liters of water are added.\n   Quantity of milk after Operation 4 = 14776336 / 300763 liters.\n\nCalculating the final value:\n14776336 / 300763 \u2248 49.12999996 liters.\n\nRounding to two decimal places, the final quantity of milk is 49.13 liters.",
-      "answer": "49.13 liters",
+      "method": "Reverse Reasoning / Plug-in Verification",
+      "steps": "1. Understand the problem: We start with an initial mixture, remove a portion, and replace it with water. We need to find the final ratio of milk to water.\n2. Note the initial conditions: Total volume = 80 liters, Milk:Water ratio = 7:3.\n3. Note the operations: 16 liters of mixture drawn out, then 16 liters of water added.\n4. The total volume remains 80 liters (80 - 16 + 16 = 80).\n5. Use reverse reasoning by assuming one of the given answer options and working backward to see if it leads to the initial conditions.\n6. Let's test the option 14:11.\n   - Assume the final ratio of Milk to Water is 14:11.\n   - With a total volume of 80 liters, the total parts in the ratio are 14 + 11 = 25 parts.\n   - Final quantity of Milk = (14/25) * 80 liters = 14 * 3.2 = 44.8 liters.\n   - Final quantity of Water = (11/25) * 80 liters = 11 * 3.2 = 35.2 liters.\n7. Reverse the last operation (Step 2: 16 liters of water were added).\n   - This means before adding water, the amount of milk was 44.8 liters (milk was not added or removed in this step).\n   - The amount of water before adding water was 35.2 - 16 = 19.2 liters.\n   - The total volume before adding water was 44.8 + 19.2 = 64 liters.\n8. Reverse the first operation (Step 1: 16 liters of mixture were drawn out).\n   - When 16 liters of mixture are drawn out, the ratio of milk to water in the *remaining* 64 liters is the same as the initial ratio of the mixture.\n   - Let's check the ratio of milk to water in these 64 liters (44.8 L milk and 19.2 L water):\n     - Ratio = 44.8 : 19.2\n     - Multiply by 10 to remove decimals: 448 : 192\n     - Find the greatest common divisor (GCD) of 448 and 192. Both are divisible by 64.\n     - 448 / 64 = 7\n     - 192 / 64 = 3\n     - So, the ratio of milk to water in the mixture before water was added was 7:3.\n9. This ratio (7:3) perfectly matches the initial ratio of milk to water in the container. Therefore, our assumption that the final ratio is 14:11 is correct.",
+      "answer": "14:11",
       "confidence": 1.0
     },
     "difficulty": "hard",
@@ -133,7 +281,274 @@
       "match_A": true,
       "match_B": true,
       "final_validation": "valid",
-      "reasoning": "Solver A's answer '49.13 liters' exactly matches the generator's answer '49.13 liters'. Solver B's answer '49.13 liters' also exactly matches the generator's answer '49.13 liters'. Since both solvers match, the final validation is valid."
+      "reasoning": "Both Solver A and Solver B provided answers that are identical to the generator's answer ('14:11'). No variations or discrepancies were found."
+    }
+  },
+  {
+    "question": {
+      "id": "bf3cfada",
+      "domain": "Mixtures & Ratio",
+      "story_text": "A vessel contains 125 liters of a mixture of milk and water in the ratio 3:4. If 20 liters of water are added, what is the new ratio of milk to water?",
+      "options": {
+        "A": "75:128",
+        "B": "128:75",
+        "C": "1:8",
+        "D": "15:14"
+      },
+      "correct_option": "A",
+      "canonical_solution": "1. Calculate initial quantities of milk and water:\n   Total parts in the initial ratio (3:4) = 3 + 4 = 7.\n   Initial quantity of milk = (3/7) * 125 liters = 375/7 liters.\n   Initial quantity of water = (4/7) * 125 liters = 500/7 liters.\n\n2. Add the specified amount of water:\n   Amount of water added = 20 liters.\n   New quantity of water = (500/7) + 20 liters = (500 + 140)/7 liters = 640/7 liters.\n\n3. Form the new ratio and simplify:\n   The new ratio of milk to water = (375/7) : (640/7).\n   Multiply both sides by 7 to eliminate the denominators: 375 : 640.\n   To simplify the ratio, find the greatest common divisor (GCD) of 375 and 640. Both numbers are divisible by 5.\n   375 \u00f7 5 = 75.\n   640 \u00f7 5 = 128.\n   The simplified new ratio is 75:128.",
+      "generation_metadata": {
+        "template_used": "mr_add_water_basic",
+        "variables_used": {
+          "initial_volume": 125,
+          "milk_ratio_initial": 3,
+          "water_ratio_initial": 4,
+          "added_water": 20
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires multiple steps and combines at least two core concepts: first, calculating initial quantities based on a given ratio, and second, forming a new ratio after an addition and then simplifying it. This goes beyond a single formula or arithmetic step but does not involve complex multi-step reasoning or interpretation typically associated with 'hard' problems."
+    },
+    "solver_a": {
+      "equation_model": "Let V_initial be the initial total volume of the mixture, R_milk_initial and R_water_initial be the initial ratio parts for milk and water respectively. Let M_initial and W_initial be the initial quantities of milk and water. Let V_added_water be the volume of water added. Let W_final be the final quantity of water.\n\n1.  Calculate total ratio parts: R_total = R_milk_initial + R_water_initial\n2.  Calculate initial quantity of milk: M_initial = (R_milk_initial / R_total) * V_initial\n3.  Calculate initial quantity of water: W_initial = (R_water_initial / R_total) * V_initial\n4.  Calculate new quantity of water: W_final = W_initial + V_added_water\n5.  Form the new ratio of milk to water: New Ratio = M_initial : W_final\n6.  Simplify the new ratio.",
+      "derivation": "Given:\nInitial total volume (V_initial) = 125 liters\nInitial ratio of milk to water (R_milk_initial : R_water_initial) = 3:4\nAmount of water added (V_added_water) = 20 liters\n\n1.  **Calculate the initial quantity of milk (M_initial):**\n    The total parts in the initial ratio are 3 + 4 = 7.\n    M_initial = (R_milk_initial / (R_milk_initial + R_water_initial)) * V_initial\n    M_initial = (3 / (3 + 4)) * 125\n    M_initial = (3 / 7) * 125\n    M_initial = 375 / 7 liters.\n\n2.  **Calculate the initial quantity of water (W_initial):**\n    W_initial = (R_water_initial / (R_milk_initial + R_water_initial)) * V_initial\n    W_initial = (4 / (3 + 4)) * 125\n    W_initial = (4 / 7) * 125\n    W_initial = 500 / 7 liters.\n\n3.  **Calculate the new quantity of water (W_final):**\n    The quantity of water increases by the amount added.\n    W_final = W_initial + V_added_water\n    W_final = (500 / 7) + 20\n    To add these values, find a common denominator. Convert 20 to a fraction with denominator 7:\n    20 = 20 * (7 / 7) = 140 / 7\n    W_final = (500 / 7) + (140 / 7)\n    W_final = (500 + 140) / 7\n    W_final = 640 / 7 liters.\n\n4.  **Form the new ratio of milk to water:**\n    The quantity of milk remains unchanged: M_final = M_initial = 375 / 7 liters.\n    The new ratio of milk to water is M_final : W_final.\n    New Ratio = (375 / 7) : (640 / 7)\n    To simplify the ratio, multiply both sides by 7 to eliminate the denominators:\n    New Ratio = 375 : 640.\n\n5.  **Simplify the ratio:**\n    Find the greatest common divisor (GCD) of 375 and 640.\n    Both numbers are divisible by 5:\n    375 \u00f7 5 = 75\n    640 \u00f7 5 = 128\n    So, the ratio becomes 75 : 128.\n    To check if this ratio can be further simplified, we look for common factors of 75 and 128.\n    Prime factorization of 75: 3 * 5^2\n    Prime factorization of 128: 2^7\n    Since there are no common prime factors, the ratio 75:128 is in its simplest form.\n\nTherefore, the new ratio of milk to water is 75:128.",
+      "answer": "75:128",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Logical Elimination and Verification",
+      "steps": "1.  **Analyze initial conditions and the effect of the change:**\n    *   The initial mixture is 125 liters of milk and water in a 3:4 ratio. This means the initial amount of water is greater than the initial amount of milk.\n    *   20 liters of water are added to the mixture. The amount of milk remains unchanged, while the amount of water increases.\n    *   Therefore, the new ratio of milk to water must also reflect that the quantity of water is greater than the quantity of milk. The first term (milk) of the ratio must be smaller than the second term (water). \n\n2.  **Eliminate options based on this logical deduction:**\n    *   Option A: 75:128 (Milk < Water). This is consistent.\n    *   Option B: 128:75 (Milk > Water). This is inconsistent, so it can be eliminated.\n    *   Option C: 1:8 (Milk < Water). This is consistent.\n    *   Option D: 15:14 (Milk > Water). This is inconsistent, so it can be eliminated.\n    *   We are now left with options A and C.\n\n3.  **Perform a partial calculation to verify the remaining options:**\n    *   Calculate the exact initial amount of milk: Initial milk = (3 / (3+4)) * 125 liters = (3/7) * 125 liters = 375/7 liters.\n    *   Now, check if this milk quantity aligns with the milk part of the remaining options (A and C) by determining a common scaling factor.\n    *   For Option A (75:128):\n        *   If 75 represents 375/7 liters of milk, then the scaling factor (k) is (375/7) / 75 = 375 / (7 * 75) = 5/7.\n        *   Now, apply this scaling factor to the water part of the ratio (128) to see if it matches the new water quantity.\n        *   Initial water = (4 / (3+4)) * 125 liters = (4/7) * 125 liters = 500/7 liters.\n        *   New water = Initial water + 20 liters = 500/7 + 20 = 500/7 + 140/7 = 640/7 liters.\n        *   Check if 128 * k = new water: 128 * (5/7) = (128 * 5) / 7 = 640/7 liters. This matches the calculated new water quantity.\n    *   Therefore, Option A is consistent with the problem conditions. Option C can be implicitly ruled out as only one option can be correct.",
+      "answer": "75:128",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Solver A's answer '75:128' is an exact match to the generator's answer '75:128'. Solver B's answer '75:128' is also an exact match to the generator's answer '75:128'. Both solvers are correct."
+    }
+  },
+  {
+    "question": {
+      "id": "4fb2c44e",
+      "domain": "Mixtures & Ratio",
+      "story_text": "A vessel contains 87 liters of a mixture of milk and water in the ratio 4:2. If 17 liters of water are added, what is the new ratio of milk to water?",
+      "options": {
+        "A": "29:23",
+        "B": "23:29",
+        "C": "58:46",
+        "D": "56:45"
+      },
+      "correct_option": "A",
+      "canonical_solution": "Initial volume of mixture = 87 liters. Initial ratio of milk to water = 4:2. Total parts in the ratio = 4 + 2 = 6 parts. Quantity of milk = (4/6) * 87 = 58 liters. Quantity of water = (2/6) * 87 = 29 liters. 17 liters of water are added to the mixture. New quantity of water = 29 + 17 = 46 liters. The quantity of milk remains 58 liters. The new ratio of milk to water is 58:46. To simplify the ratio, divide both terms by their greatest common divisor, which is 2. Simplified ratio = (58/2) : (46/2) = 29:23.",
+      "generation_metadata": {
+        "template_used": "mr_add_water_basic",
+        "variables_used": {
+          "initial_volume": 87,
+          "milk_ratio_initial": 4,
+          "water_ratio_initial": 2,
+          "added_water": 17
+        },
+        "method": "template"
+      },
+      "difficulty": "hard",
+      "difficulty_reason": "The problem requires multiple steps and combines several concepts. First, calculate the initial quantities of milk and water from the given ratio and total volume. Second, update the quantity of water by adding the specified amount. Third, form the new ratio of milk to water. Fourth, simplify the new ratio. This clearly involves multi-step reasoning and multiple concepts (ratio calculation, arithmetic addition, ratio simplification), exceeding the definition for 'medium' (2 steps or combining 2 concepts)."
+    },
+    "solver_a": {
+      "equation_model": "Let V_total be the initial total volume of the mixture. Let R_milk_initial and R_water_initial be the initial ratio parts for milk and water, respectively. Let V_milk_initial and V_water_initial be the initial volumes of milk and water. Let V_water_added be the volume of water added. Let V_milk_final and V_water_final be the final volumes of milk and water. The new ratio of milk to water will be V_milk_final : V_water_final.\n\n1.  Calculate initial volumes of milk and water:\n    Total ratio parts = R_milk_initial + R_water_initial\n    V_milk_initial = (R_milk_initial / (R_milk_initial + R_water_initial)) * V_total\n    V_water_initial = (R_water_initial / (R_milk_initial + R_water_initial)) * V_total\n\n2.  Calculate final volume of water:\n    V_water_final = V_water_initial + V_water_added\n    V_milk_final = V_milk_initial (as milk is not added or removed)\n\n3.  Form the new ratio and simplify:\n    New ratio = V_milk_final : V_water_final\n    Simplify the ratio by dividing both terms by their greatest common divisor (GCD).",
+      "derivation": "Given:\nInitial total volume (V_total) = 87 liters\nInitial ratio of milk to water (R_milk_initial : R_water_initial) = 4:2\nVolume of water added (V_water_added) = 17 liters\n\nStep 1: Calculate the initial quantities of milk and water.\nTotal parts in the initial ratio = 4 + 2 = 6 parts.\n\nVolume of milk (V_milk_initial) = (4/6) * 87\nV_milk_initial = (2/3) * 87\n= 2 * 29\n= 58 liters\n\nVolume of water (V_water_initial) = (2/6) * 87\nV_water_initial = (1/3) * 87\n= 29 liters\n\nCheck: 58 + 29 = 87 liters (Matches the initial total volume).\n\nStep 2: Add the new water to find the final quantity of water.\nThe quantity of milk remains unchanged.\n\nFinal volume of milk (V_milk_final) = V_milk_initial = 58 liters\n\nFinal volume of water (V_water_final) = V_water_initial + V_water_added\n= 29 + 17\n= 46 liters\n\nStep 3: Determine the new ratio of milk to water.\nNew ratio = V_milk_final : V_water_final\nNew ratio = 58 : 46\n\nStep 4: Simplify the ratio.\nFind the greatest common divisor (GCD) of 58 and 46.\n58 = 2 * 29\n46 = 2 * 23\nThe GCD is 2.\n\nDivide both terms of the ratio by the GCD:\n(58 / 2) : (46 / 2)\n= 29 : 23",
+      "answer": "29:23",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Logical Elimination",
+      "steps": "1. First, calculate the initial quantities of milk and water in the mixture. The total volume is 87 liters and the ratio of milk to water is 4:2. The total parts in the ratio are 4 + 2 = 6 parts. Therefore, each part represents 87 liters / 6 = 14.5 liters.\n   - Initial quantity of milk = 4 parts * 14.5 liters/part = 58 liters.\n   - Initial quantity of water = 2 parts * 14.5 liters/part = 29 liters.\n2. Next, calculate the new quantity of water after adding 17 liters. The quantity of milk remains unchanged.\n   - New quantity of milk = 58 liters.\n   - New quantity of water = 29 liters + 17 liters = 46 liters.\n3. Form the unsimplified new ratio of milk to water: 58:46.\n4. Now, use logical elimination by comparing this calculated ratio with the given options:\n   - Check Option B (23:29): This ratio implies the quantity of milk is less than water. Our calculated ratio (58:46) clearly shows milk is greater than water. Thus, Option B can be eliminated.\n   - Check Option D (56:45): This ratio is not equivalent to 58:46. To verify, cross-multiply: 58 * 45 = 2610 and 46 * 56 = 2576. Since 2610 != 2576, Option D can be eliminated.\n   - We are left with Option A (29:23) and Option C (58:46). Option C is the exact ratio we calculated before simplification. Option A is the simplified form of 58:46 (dividing both numbers by their greatest common divisor, 2, results in 58/2 = 29 and 46/2 = 23). In multiple-choice questions asking for a ratio, the simplified form is generally the expected answer.\n5. Therefore, the new ratio of milk to water is 29:23.",
+      "answer": "29:23",
+      "confidence": 1.0
+    },
+    "difficulty": "hard",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided answers that are identical to the generator's answer, '29:23'. No variations or discrepancies were found."
+    }
+  },
+  {
+    "question": {
+      "id": "4e0e5c9b-7b0b-4d0a-9e1e-2f5a7d3b0c1d",
+      "domain": "Work & Time",
+      "story_text": "Alice can complete a task in 12 days. Bob can complete the same task in 18 days. If they work together, how many days will it take them to complete the task?",
+      "options": {
+        "A": "7.2 days",
+        "B": "15 days",
+        "C": "30 days",
+        "D": "6 days"
+      },
+      "correct_option": "A",
+      "canonical_solution": "Alice's rate is 1/12 task per day. Bob's rate is 1/18 task per day. Their combined rate is (1/12) + (1/18) = (3/36) + (2/36) = 5/36 task per day. Therefore, working together, they will complete the task in 1 / (5/36) = 36/5 = 7.2 days.",
+      "generation_metadata": {
+        "template_used": "wt_combined_basic",
+        "variables_used": {
+          "person1_name": "Alice",
+          "time1_days": 12,
+          "person2_name": "Bob",
+          "time2_days": 18
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires calculating individual work rates (1/12 and 1/18), then combining these rates through fraction addition (1/12 + 1/18), and finally taking the reciprocal of the combined rate to find the total time (1 / (5/36)). This involves multiple arithmetic steps and combining at least two concepts (individual rates and combined rates), which fits the definition of 'medium'."
+    },
+    "solver_a": {
+      "equation_model": "Let $t_A$ be the time Alice takes to complete the task, and $t_B$ be the time Bob takes. Let $t_{together}$ be the time they take to complete the task together. The combined work rate equation is given by:\n$\\frac{1}{t_A} + \\frac{1}{t_B} = \\frac{1}{t_{together}}$",
+      "derivation": "Given:\nAlice's time ($t_A$) = 12 days\nBob's time ($t_B$) = 18 days\n\nAlice's rate of work = $\\frac{1}{12}$ task/day\nBob's rate of work = $\\frac{1}{18}$ task/day\n\nWhen working together, their rates add up. Let their combined time be $t_{together}$.\nCombined rate = Alice's rate + Bob's rate\n$\\frac{1}{t_{together}} = \\frac{1}{12} + \\frac{1}{18}$\n\nTo add the fractions, find a common denominator for 12 and 18. The least common multiple (LCM) of 12 and 18 is 36.\nConvert the fractions to have the denominator 36:\n$\\frac{1}{12} = \\frac{1 \\times 3}{12 \\times 3} = \\frac{3}{36}$\n$\\frac{1}{18} = \\frac{1 \\times 2}{18 \\times 2} = \\frac{2}{36}$\n\nNow, substitute these back into the equation:\n$\\frac{1}{t_{together}} = \\frac{3}{36} + \\frac{2}{36}$\n$\\frac{1}{t_{together}} = \\frac{3 + 2}{36}$\n$\\frac{1}{t_{together}} = \\frac{5}{36}$\n\nTo find $t_{together}$, take the reciprocal of both sides:\n$t_{together} = \\frac{36}{5}$\n\nConvert the fraction to a decimal:\n$t_{together} = 7.2$ days",
+      "answer": "7.2 days",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Reverse Reasoning (Equation Formulation)",
+      "steps": "1. Let 'X' be the total number of days it takes for Alice and Bob to complete the task when working together.\n2. In 'X' days, Alice completes a fraction of the task equal to X/12, since she takes 12 days to complete the entire task alone.\n3. Similarly, in 'X' days, Bob completes a fraction of the task equal to X/18, since he takes 18 days to complete the entire task alone.\n4. If they complete the entire task together in 'X' days, then the sum of the fractions of the task they each complete must be equal to 1 (representing the whole task). This gives us the equation: X/12 + X/18 = 1.\n5. To solve for X, find a common denominator for 12 and 18, which is 36.\n6. Rewrite the equation with the common denominator: (3X)/36 + (2X)/36 = 1.\n7. Combine the fractions: (3X + 2X)/36 = 1, which simplifies to 5X/36 = 1.\n8. Multiply both sides of the equation by 36: 5X = 36.\n9. Divide by 5 to find X: X = 36/5.\n10. Calculate the final value: X = 7.2 days.",
+      "answer": "7.2 days",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided answers that are identical to the generator's answer, matching both the numeric value (7.2) and the unit ('days') exactly."
+    }
+  },
+  {
+    "question": {
+      "id": "e7f8a9b0-c1d2-3e4f-5a6b-7c8d9e0f1a2b",
+      "domain": "Work & Time",
+      "story_text": "Ben can complete a certain project in 10 days. Claire can complete the same project in 15 days. If they work together, how many days will it take them to complete the project?",
+      "options": {
+        "A": "6 days",
+        "B": "5 days",
+        "C": "12.5 days",
+        "D": "25 days"
+      },
+      "correct_option": "A",
+      "canonical_solution": "Ben's rate is 1/10 task per day. Claire's rate is 1/15 task per day. When working together, their combined rate is (1/10) + (1/15) = (3/30) + (2/30) = 5/30 = 1/6 task per day. The total time taken to complete the project together is 1 / (combined rate) = 1 / (1/6) = 6 days.",
+      "generation_metadata": {
+        "template_used": "wt_combined_basic",
+        "variables_used": {
+          "person1_name": "Ben",
+          "time1_days": 10,
+          "person2_name": "Claire",
+          "time2_days": 15
+        },
+        "method": "template"
+      },
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires calculating individual work rates, combining these rates by adding fractions, and then inverting the combined rate to find the total time. This involves multiple arithmetic steps and combines two core concepts: understanding individual work rates and how to combine them when people work together. It is more than a single formula or one arithmetic step, but not multi-step reasoning or multi-concept beyond the standard work-rate problem type."
+    },
+    "solver_a": {
+      "equation_model": "Let $T_B$ be the time Ben takes to complete the project, and $T_C$ be the time Claire takes. Let $T_{total}$ be the time they take to complete the project together. The rate of work is the reciprocal of the time taken. When working together, their rates add up. So, the combined rate is $R_{total} = R_B + R_C$. Since $R = 1/T$, the equation is:\n$1/T_{total} = 1/T_B + 1/T_C$",
+      "derivation": "Given:\nBen's time, $T_B = 10$ days\nClaire's time, $T_C = 15$ days\n\nBen's rate of work is $R_B = 1/T_B = 1/10$ project per day.\nClaire's rate of work is $R_C = 1/T_C = 1/15$ project per day.\n\nWhen they work together, their combined rate is the sum of their individual rates:\n$R_{total} = R_B + R_C$\n$R_{total} = 1/10 + 1/15$\n\nTo add the fractions, find a common denominator, which is 30:\n$R_{total} = (3/30) + (2/30)$\n$R_{total} = 5/30$\n$R_{total} = 1/6$ project per day.\n\nThe total time $T_{total}$ taken to complete the project together is the reciprocal of the combined rate:\n$T_{total} = 1/R_{total}$\n$T_{total} = 1/(1/6)$\n$T_{total} = 6$ days",
+      "answer": "6 days",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Reverse Reasoning (Plug-in Verification)",
+      "steps": "1. Understand the individual work rates: Ben completes 1/10 of the project per day, and Claire completes 1/15 of the project per day.\n2. We are looking for the total number of days, 'D', such that D * (Ben's daily rate) + D * (Claire's daily rate) = 1 (whole project).\n3. Test the first option: 6 days.\n   - Work done by Ben in 6 days = 6 days * (1/10 project/day) = 6/10 project.\n   - Work done by Claire in 6 days = 6 days * (1/15 project/day) = 6/15 project.\n   - Total work done together in 6 days = 6/10 + 6/15.\n   - Find a common denominator for 10 and 15, which is 30.\n   - 6/10 = 18/30.\n   - 6/15 = 12/30.\n   - Total work = 18/30 + 12/30 = 30/30 = 1 project.\n4. Since 1 whole project is completed, 6 days is the correct answer. No need to test further options.",
+      "answer": "6 days",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided '6 days', which is an exact match to the generator answer '6 days'. The numeric value and unit are identical for both solvers."
+    }
+  },
+  {
+    "question": {
+      "id": "a0853e20",
+      "domain": "Time, Speed & Distance",
+      "story_text": "Two Alices, Alice and Bob, start from two points 363 km apart and move towards each other. Alice travels at 43 km/h and Bob travels at 88 km/h. After how many hours will they meet?",
+      "options": {
+        "A": "363/131 hours",
+        "B": "363/45 hours",
+        "C": "363/88 hours",
+        "D": "131/363 hours"
+      },
+      "correct_option": "A",
+      "canonical_solution": "363/131 hours",
+      "generation_metadata": {},
+      "difficulty": "medium",
+      "difficulty_reason": "The problem requires two main steps: first, calculating the relative speed by summing the individual speeds (43 km/h + 88 km/h = 131 km/h); second, using the formula Time = Distance / Speed to find the time they meet (363 km / 131 km/h). This involves combining two concepts (relative speed and basic TSD formula) and requires two distinct steps, classifying it as medium."
+    },
+    "solver_a": {
+      "equation_model": "Let D be the total distance between Alice and Bob, S_A be Alice's speed, S_B be Bob's speed, and t be the time when they meet. Since they are moving towards each other, their relative speed is the sum of their individual speeds. The total distance covered by both until they meet is D. Therefore, the equation model is D = (S_A + S_B) * t, which can be rearranged to find the time t = D / (S_A + S_B).",
+      "derivation": "Given:\nTotal distance, D = 363 km\nAlice's speed, S_A = 43 km/h\nBob's speed, S_B = 88 km/h\n\nWhen two objects move towards each other, their relative speed is the sum of their individual speeds.\nRelative Speed (S_relative) = S_A + S_B\nS_relative = 43 km/h + 88 km/h\nS_relative = 131 km/h\n\nThe time (t) it takes for them to meet can be found using the formula: Time = Distance / Speed\nt = D / S_relative\nt = 363 km / 131 km/h\nt = 363/131 hours",
+      "answer": "363/131 hours",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Plug-in verification / Reverse reasoning",
+      "steps": "The problem states that Alice and Bob start 363 km apart and move towards each other. Alice's speed is 43 km/h and Bob's speed is 88 km/h. We need to find the time (t) it takes for them to meet.\n\nWhen they meet, the sum of the distance covered by Alice and the distance covered by Bob must equal the total initial distance of 363 km.\nLet 't' be the time in hours.\nDistance covered by Alice = Alice's speed \u00d7 t = 43t\nDistance covered by Bob = Bob's speed \u00d7 t = 88t\n\nSo, the verification equation is: 43t + 88t = 363\n\nNow, we will test each given option by plugging it into this equation:\n\n1.  **Test Option A: t = 363/131 hours**\n    Substitute t into the equation: 43 * (363/131) + 88 * (363/131)\n    Factor out (363/131): (43 + 88) * (363/131)\n    Calculate the sum: 131 * (363/131)\n    Multiply: 363 km\n    Since 363 km equals the total initial distance, this option is correct.\n\nWe can confirm by briefly checking other options to see they would not satisfy the equation:\n\n2.  **Test Option B: t = 363/45 hours**\n    (43 + 88) * (363/45) = 131 * (363/45) \u2260 363 km\n\n3.  **Test Option C: t = 363/88 hours**\n    (43 + 88) * (363/88) = 131 * (363/88) \u2260 363 km\n\n4.  **Test Option D: t = 131/363 hours**\n    (43 + 88) * (131/363) = 131 * (131/363) \u2260 363 km\n\nOnly option A satisfies the condition that the sum of the distances covered by Alice and Bob equals 363 km.",
+      "answer": "363/131 hours",
+      "confidence": 1.0
+    },
+    "difficulty": "medium",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided answers that are identical to the generator's answer, including the numeric fraction and the unit 'hours'. There are no discrepancies in value, units, or formatting."
+    }
+  },
+  {
+    "question": {
+      "id": "cf740534",
+      "domain": "Mixtures & Ratio",
+      "story_text": "A vessel contains 95 liters of a mixture of milk and water in the ratio 5:2. If 28 liters of water are added, what is the new ratio of milk to water?",
+      "options": {
+        "A": "475:386",
+        "B": "5:2",
+        "C": "386:475",
+        "D": "1:6"
+      },
+      "correct_option": "A",
+      "canonical_solution": "1. Calculate the initial quantities of milk and water:\n   Total parts in the initial ratio = 5 (milk) + 2 (water) = 7 parts.\n   Quantity of milk = (5/7) * 95 liters = 475/7 liters.\n   Quantity of water = (2/7) * 95 liters = 190/7 liters.\n\n2. Add the specified amount of water:\n   28 liters of water are added.\n   New quantity of water = 190/7 + 28 = 190/7 + (28 * 7)/7 = 190/7 + 196/7 = 386/7 liters.\n   The quantity of milk remains unchanged: 475/7 liters.\n\n3. Determine the new ratio of milk to water:\n   New ratio = (New quantity of milk) : (New quantity of water)\n   New ratio = (475/7) : (386/7)\n   Multiplying both sides by 7, we get: 475:386.\n\n4. Check if the ratio can be simplified:\n   475 = 5^2 * 19\n   386 = 2 * 193 (193 is a prime number)\n   There are no common factors, so the ratio 475:386 is in its simplest form.",
+      "generation_metadata": {
+        "template_used": "mr_add_water_basic",
+        "variables_used": {
+          "initial_volume": 95,
+          "milk_ratio_initial": 5,
+          "water_ratio_initial": 2,
+          "added_water": 28
+        },
+        "method": "template"
+      },
+      "difficulty": "hard",
+      "difficulty_reason": "The problem requires multi-step reasoning and combines multiple concepts. It involves: 1. Calculating initial quantities of milk and water using ratio distribution. 2. Performing arithmetic addition to one component (water). 3. Forming a new ratio from the updated quantities. These are three distinct conceptual steps and multiple arithmetic operations (including calculations with fractions), which goes beyond the '2 steps or combining 2 concepts' definition of medium."
+    },
+    "solver_a": {
+      "equation_model": "Let V be the initial total volume of the mixture, M_initial be the initial quantity of milk, and W_initial be the initial quantity of water. The initial ratio of milk to water is R_M_initial : R_W_initial. The total parts in the initial ratio is R_total = R_M_initial + R_W_initial.\n\nM_initial = (R_M_initial / R_total) * V\nW_initial = (R_W_initial / R_total) * V\n\nLet W_added be the amount of water added. The final quantity of milk, M_final, remains the same as M_initial. The final quantity of water, W_final, is W_initial + W_added.\n\nM_final = M_initial\nW_final = W_initial + W_added\n\nThe new ratio of milk to water is M_final : W_final.",
+      "derivation": "1. **Identify given values:**\n   Initial total volume (V) = 95 liters\n   Initial ratio of milk to water = 5:2\n   Amount of water added (W_added) = 28 liters\n\n2. **Calculate the initial quantities of milk and water:**\n   The ratio parts for milk (R_M_initial) = 5\n   The ratio parts for water (R_W_initial) = 2\n   Total ratio parts (R_total) = 5 + 2 = 7\n\n   Initial quantity of milk (M_initial) = (5/7) * 95 liters = 475/7 liters\n   Initial quantity of water (W_initial) = (2/7) * 95 liters = 190/7 liters\n\n3. **Calculate the new quantity of water:**\n   New quantity of water (W_final) = W_initial + W_added\n   W_final = 190/7 + 28\n   To add these values, convert 28 to a fraction with a denominator of 7: 28 = (28 * 7) / 7 = 196/7\n   W_final = 190/7 + 196/7 = (190 + 196)/7 = 386/7 liters\n\n4. **Identify the final quantity of milk:**\n   The quantity of milk remains unchanged:\n   M_final = M_initial = 475/7 liters\n\n5. **Determine the new ratio of milk to water:**\n   New Ratio = M_final : W_final\n   New Ratio = (475/7) : (386/7)\n   To simplify the ratio, multiply both sides by 7:\n   New Ratio = 475 : 386",
+      "answer": "475:386",
+      "confidence": 1.0
+    },
+    "solver_b": {
+      "method": "Plug-in Verification and Elimination",
+      "steps": "1. **Calculate the exact initial quantity of milk and the expected new quantity of water.**\n   The initial mixture is 95 liters with milk and water in a 5:2 ratio.\n   Total parts in the initial ratio = 5 (milk) + 2 (water) = 7 parts.\n   Initial quantity of milk = (5/7) * 95 liters = 475/7 liters.\n   Initial quantity of water = (2/7) * 95 liters = 190/7 liters.\n\n   Since 28 liters of water are added, the quantity of milk remains unchanged.\n   New quantity of milk = 475/7 liters.\n\n   Calculate the new quantity of water:\n   New quantity of water = Initial water + Added water = 190/7 liters + 28 liters.\n   To add these values, express 28 liters as a fraction with a denominator of 7: 28 = (28 * 7)/7 = 196/7 liters.\n   New quantity of water = 190/7 + 196/7 = 386/7 liters.\n\n2. **Verify each option by assuming it is the new ratio and checking its consistency with the calculated new quantities.**\n   Let the new ratio be M_ratio : W_ratio. This implies that the actual new quantity of milk is M_ratio * k and the actual new quantity of water is W_ratio * k, for some scaling factor 'k'. We know the actual quantities are 475/7 liters of milk and 386/7 liters of water.\n\n   *   **Check Option A (475:386):**\n      If M_ratio = 475 and W_ratio = 386:\n      From the milk quantity: 475 * k = 475/7 liters => k = 1/7.\n      Now, check if this 'k' is consistent with the water quantity: W_ratio * k = 386 * (1/7) = 386/7 liters.\n      This perfectly matches the calculated new water quantity (386/7 liters). Therefore, Option A is consistent.\n\n   *   **Check Option B (5:2):**\n      If M_ratio = 5 and W_ratio = 2:\n      From the milk quantity: 5 * k = 475/7 liters => k = (475/7) / 5 = 95/7.\n      Check for water: W_ratio * k = 2 * (95/7) = 190/7 liters.\n      This value (190/7 liters) is the *initial* water quantity, not the new quantity (386/7 liters). This option implies no water was added, which is incorrect. So, Option B is eliminated.\n\n   *   **Check Option C (386:475):**\n      If M_ratio = 386 and W_ratio = 475:\n      From the milk quantity: 386 * k = 475/7 liters => k = 475 / (7 * 386).\n      Check for water: W_ratio * k = 475 * (475 / (7 * 386)) = 225625 / 2702 liters.\n      This is not equal to 386/7 liters. So, Option C is eliminated.\n\n   *   **Check Option D (1:6):**\n      If M_ratio = 1 and W_ratio = 6:\n      From the milk quantity: 1 * k = 475/7 liters => k = 475/7.\n      Check for water: W_ratio * k = 6 * (475/7) = 2850/7 liters.\n      This is not equal to 386/7 liters. So, Option D is eliminated.\n\n3. **Conclusion:**\n   Only Option A is consistent with the calculated new quantities of milk and water after the addition of 28 liters of water.",
+      "answer": "475:386",
+      "confidence": 1.0
+    },
+    "difficulty": "hard",
+    "validation": {
+      "match_A": true,
+      "match_B": true,
+      "final_validation": "valid",
+      "reasoning": "Both Solver A and Solver B provided answers that are an exact match to the generator's answer of '475:386'."
     }
   }
 ]

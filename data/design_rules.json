@@ -56,471 +56,397 @@
     "templates": {
         "Time, Speed & Distance": [
             {
-                "template_id": "TSD_L_001",
-                "story_template": "A {object_type} travels from point A to point B at a speed of {speed_kmph} km/hr. It covers the distance in {time_hours} hours. What is the total distance covered?",
+                "template_id": "tsd_linear_basic",
+                "story_template": "A {object_name} travels at a constant speed of {speed_kmph} km/h. How much distance will it cover in {time_hours} hours?",
                 "variables": {
-                    "object_type": {
+                    "object_name": {
                         "type": "text",
                         "options": [
                             "car",
-                            "bus",
                             "train",
+                            "bike",
                             "person"
                         ]
                     },
                     "speed_kmph": {
-                        "type": "float",
-                        "min": 20,
-                        "max": 120,
-                        "step": 0.5
+                        "type": "int",
+                        "min": 30,
+                        "max": 120
                     },
                     "time_hours": {
                         "type": "float",
-                        "min": 2,
-                        "max": 10,
-                        "step": 0.25
+                        "min": 1,
+                        "max": 5,
+                        "step": 0.5
                     }
                 },
-                "solution_logic": "Calculate distance using distance = speed * time."
+                "solution_logic": "Distance = Speed * Time"
             },
             {
-                "template_id": "TSD_RS_002",
-                "story_template": "{person1} and {person2} start walking towards each other from two points {distance_km} km apart. {person1} walks at {speed1_kmph} km/hr and {person2} walks at {speed2_kmph} km/hr. After how many hours will they meet?",
+                "template_id": "tsd_relative_speed_opposite",
+                "story_template": "Two {object_type}s, {object1_name} and {object2_name}, start from two points {distance_km} km apart and move towards each other. {object1_name} travels at {speed1_kmph} km/h and {object2_name} travels at {speed2_kmph} km/h. After how many hours will they meet?",
                 "variables": {
-                    "person1": {
+                    "object_type": {
                         "type": "text",
                         "options": [
-                            "Alice",
-                            "Bob",
-                            "Charlie"
+                            "cars",
+                            "trains"
                         ]
                     },
-                    "person2": {
+                    "object1_name": {
                         "type": "text",
                         "options": [
-                            "David",
-                            "Eve",
-                            "Frank"
+                            "Car A",
+                            "Train P"
+                        ]
+                    },
+                    "object2_name": {
+                        "type": "text",
+                        "options": [
+                            "Car B",
+                            "Train Q"
                         ]
                     },
                     "distance_km": {
-                        "type": "float",
-                        "min": 50,
-                        "max": 300,
-                        "step": 1
+                        "type": "int",
+                        "min": 100,
+                        "max": 500,
+                        "constraint": "(distance_km % (speed1_kmph + speed2_kmph) == 0)"
                     },
                     "speed1_kmph": {
-                        "type": "float",
-                        "min": 4,
-                        "max": 10,
-                        "step": 0.1
+                        "type": "int",
+                        "min": 40,
+                        "max": 80
                     },
                     "speed2_kmph": {
-                        "type": "float",
-                        "min": 3,
-                        "max": 9,
-                        "step": 0.1
+                        "type": "int",
+                        "min": 50,
+                        "max": 90,
+                        "constraint": "speed1_kmph != speed2_kmph"
                     }
                 },
-                "solution_logic": "Calculate time using time = distance / (speed1 + speed2) for relative speed in opposite directions."
+                "solution_logic": "Time = Total Distance / (Speed1 + Speed2)"
             }
         ],
         "Work & Time": [
             {
-                "template_id": "WT_CW_001",
-                "story_template": "{person1} can complete a task in {days1} days. {person2} can complete the same task in {days2} days. If they work together, how many days will it take them to complete the task?",
+                "template_id": "wt_combined_basic",
+                "story_template": "{person1_name} can complete a task in {time1_days} days. {person2_name} can complete the same task in {time2_days} days. If they work together, how many days will it take them to complete the task?",
                 "variables": {
-                    "person1": {
+                    "person1_name": {
                         "type": "text",
                         "options": [
-                            "Rahul",
-                            "Priya",
-                            "Amit"
+                            "Alice",
+                            "Bob"
                         ]
                     },
-                    "person2": {
-                        "type": "text",
-                        "options": [
-                            "Sonia",
-                            "Varun",
-                            "Neha"
-                        ]
-                    },
-                    "days1": {
+                    "time1_days": {
                         "type": "int",
                         "min": 10,
                         "max": 30
                     },
-                    "days2": {
+                    "person2_name": {
+                        "type": "text",
+                        "options": [
+                            "Charlie",
+                            "David"
+                        ]
+                    },
+                    "time2_days": {
                         "type": "int",
-                        "min": 15,
+                        "min": 12,
                         "max": 40
                     }
                 },
-                "solution_logic": "Combined rate = 1/days1 + 1/days2. Total time = 1 / Combined rate."
-            },
-            {
-                "template_id": "WT_JL_002",
-                "story_template": "{num_workers} workers can finish a project in {total_days} days. After {days_worked} days, {workers_left} workers leave the project. How many more days will it take the remaining workers to complete the project?",
-                "variables": {
-                    "num_workers": {
-                        "type": "int",
-                        "min": 10,
-                        "max": 30
-                    },
-                    "total_days": {
-                        "type": "int",
-                        "min": 20,
-                        "max": 60
-                    },
-                    "days_worked": {
-                        "type": "int",
-                        "min": 5,
-                        "max": 15
-                    }
-                },
-                "solution_logic": "Calculate total work units. Calculate work done in initial days. Calculate remaining work. Calculate new work rate with fewer workers. Find days needed for remaining work."
+                "solution_logic": "Combined rate = (1/time1) + (1/time2). Total time = 1 / Combined rate."
             }
         ],
         "Pipes & Cisterns": [
             {
-                "template_id": "PC_IO_001",
-                "story_template": "Pipe A can fill a tank in {time_fill_A} hours. Pipe B can empty the same tank in {time_empty_B} hours. If both pipes are opened simultaneously, how long will it take to fill the tank?",
+                "template_id": "pc_inlet_outlet",
+                "story_template": "Pipe A can fill a tank in {timeA_hours} hours. Pipe B can empty the same tank in {timeB_hours} hours. If both pipes are opened simultaneously, in how many hours will the tank be filled?",
                 "variables": {
-                    "time_fill_A": {
-                        "type": "float",
-                        "min": 5,
-                        "max": 15,
-                        "step": 0.5
-                    },
-                    "time_empty_B": {
-                        "type": "float",
+                    "timeA_hours": {
+                        "type": "int",
                         "min": 8,
-                        "max": 20,
-                        "step": 0.5
-                    }
-                },
-                "solution_logic": "Net filling rate = (1/time_fill_A) - (1/time_empty_B). Total time = 1 / Net filling rate."
-            },
-            {
-                "template_id": "PC_L_002",
-                "story_template": "A pipe can fill a tank in {fill_time} minutes. Due to a leak, it takes {leak_delay} more minutes to fill the tank. In how many minutes can the leak alone empty the full tank?",
-                "variables": {
-                    "fill_time": {
-                        "type": "int",
-                        "min": 30,
-                        "max": 90
-                    },
-                    "leak_delay": {
-                        "type": "int",
-                        "min": 5,
                         "max": 20
+                    },
+                    "timeB_hours": {
+                        "type": "int",
+                        "min": 10,
+                        "max": 30,
+                        "constraint": "timeB_hours > timeA_hours"
                     }
                 },
-                "solution_logic": "Calculate the fill rate and the combined (fill - leak) rate. Use the difference to find the leak rate and thus the time for the leak to empty the tank."
+                "solution_logic": "Net fill rate = (1/timeA) - (1/timeB). Total time = 1 / Net fill rate."
             }
         ],
         "Profit, Loss & Discount": [
             {
-                "template_id": "PLD_CS_001",
-                "story_template": "A shopkeeper buys an item for ${cost_price} and sells it for a profit of {profit_percent}%. What is the selling price of the item?",
+                "template_id": "pld_profit_percentage",
+                "story_template": "A shopkeeper buys an item for ${cost_price}. He sells it for ${selling_price}. Calculate his profit percentage.",
                 "variables": {
                     "cost_price": {
-                        "type": "float",
-                        "min": 100,
-                        "max": 1000,
-                        "step": 0.25
+                        "type": "int",
+                        "min": 1000,
+                        "max": 5000
                     },
-                    "profit_percent": {
-                        "type": "float",
-                        "min": 5,
-                        "max": 30,
-                        "step": 0.1
+                    "selling_price": {
+                        "type": "int",
+                        "min": 1100,
+                        "max": 6000,
+                        "constraint": "selling_price > cost_price"
                     }
                 },
-                "solution_logic": "Selling Price = Cost Price * (1 + Profit%/100)."
+                "solution_logic": "Profit % = ((Selling Price - Cost Price) / Cost Price) * 100"
             },
             {
-                "template_id": "PLD_SD_002",
-                "story_template": "A shirt is marked at ${marked_price}. The shopkeeper offers two successive discounts of {discount1_percent}% and {discount2_percent}%. What is the final selling price of the shirt?",
+                "template_id": "pld_successive_discount",
+                "story_template": "An item is marked at ${marked_price}. A customer gets successive discounts of {discount1_percent}% and {discount2_percent}%. What is the final selling price of the item?",
                 "variables": {
                     "marked_price": {
-                        "type": "float",
-                        "min": 500,
-                        "max": 2000,
-                        "step": 0.5
+                        "type": "int",
+                        "min": 2000,
+                        "max": 10000,
+                        "multiples_of": 100
                     },
                     "discount1_percent": {
-                        "type": "float",
+                        "type": "int",
                         "min": 10,
                         "max": 25,
-                        "step": 0.5
+                        "step": 5
                     },
                     "discount2_percent": {
-                        "type": "float",
+                        "type": "int",
                         "min": 5,
-                        "max": 15,
-                        "step": 0.5
+                        "max": 20,
+                        "step": 5,
+                        "constraint": "discount2_percent < discount1_percent"
                     }
                 },
-                "solution_logic": "Calculate price after first discount, then apply second discount to the new price."
+                "solution_logic": "Final SP = MP * (1 - D1/100) * (1 - D2/100)"
             }
         ],
         "Mixtures & Ratio": [
             {
-                "template_id": "MR_SM_001",
-                "story_template": "A mixture contains milk and water in the ratio {ratio_milk}:{ratio_water}. If the total volume of the mixture is {total_volume} liters, what is the quantity of milk in the mixture?",
-                "variables": {
-                    "ratio_milk": {
-                        "type": "int",
-                        "min": 2,
-                        "max": 7
-                    },
-                    "ratio_water": {
-                        "type": "int",
-                        "min": 1,
-                        "max": 5
-                    },
-                    "total_volume": {
-                        "type": "int",
-                        "min": 20,
-                        "max": 100
-                    }
-                },
-                "solution_logic": "Calculate milk fraction = ratio_milk / (ratio_milk + ratio_water). Milk quantity = milk_fraction * total_volume."
-            },
-            {
-                "template_id": "MR_R_002",
-                "story_template": "A container holds {initial_volume} liters of pure milk. {replace_volume} liters of milk are removed and replaced with water. This process is repeated {num_repetitions} more time(s). What is the final quantity of milk in the container?",
+                "template_id": "mr_add_water_basic",
+                "story_template": "A vessel contains {initial_volume} liters of a mixture of milk and water in the ratio {milk_ratio_initial}:{water_ratio_initial}. If {added_water} liters of water are added, what is the new ratio of milk to water?",
                 "variables": {
                     "initial_volume": {
                         "type": "int",
                         "min": 50,
-                        "max": 200
+                        "max": 150,
+                        "constraint": "(initial_volume % ({milk_ratio_initial} + {water_ratio_initial}) == 0)"
                     },
-                    "replace_volume": {
+                    "milk_ratio_initial": {
                         "type": "int",
-                        "min": 5,
-                        "max": 20
+                        "min": 2,
+                        "max": 5
                     },
-                    "num_repetitions": {
+                    "water_ratio_initial": {
                         "type": "int",
                         "min": 1,
-                        "max": 3
+                        "max": 4
+                    },
+                    "added_water": {
+                        "type": "int",
+                        "min": 10,
+                        "max": 30
                     }
                 },
-                "solution_logic": "Apply the repeated replacement formula: Final Quantity = Initial Quantity * (1 - volume_replaced / total_volume)^n."
+                "solution_logic": "Calculate initial milk and water quantities. Add 'added_water' to water quantity. Form new ratio."
             }
         ],
         "Age-Based Problems": [
             {
-                "template_id": "AB_R_001",
-                "story_template": "The current ratio of ages of {person1} and {person2} is {ratio_a}:{ratio_b}. If {person1}'s current age is {age_person1} years, what will be {person2}'s age in {years_future} years?",
+                "template_id": "age_ratio_present_calc_future",
+                "story_template": "The present age of {person1_name} is {age1}. The present age of {person2_name} is {age2}. In how many years will the ratio of their ages be {ratio1_future}:{ratio2_future}?",
                 "variables": {
-                    "person1": {
+                    "person1_name": {
                         "type": "text",
                         "options": [
-                            "Raj",
-                            "Seema",
-                            "Karan"
+                            "Rina",
+                            "Sam"
                         ]
                     },
-                    "person2": {
+                    "person2_name": {
                         "type": "text",
                         "options": [
                             "Tina",
-                            "Arjun",
-                            "Deepa"
+                            "Uma"
                         ]
                     },
-                    "ratio_a": {
+                    "age1": {
                         "type": "int",
-                        "min": 2,
-                        "max": 7
-                    },
-                    "ratio_b": {
-                        "type": "int",
-                        "min": 1,
-                        "max": 6
-                    },
-                    "age_person1": {
-                        "type": "int",
-                        "min": 20,
+                        "min": 25,
                         "max": 60
                     },
-                    "years_future": {
+                    "age2": {
                         "type": "int",
-                        "min": 5,
-                        "max": 20
+                        "min": 15,
+                        "max": 40,
+                        "constraint": "age2 < age1"
+                    },
+                    "ratio1_future": {
+                        "type": "int",
+                        "min": 3,
+                        "max": 5
+                    },
+                    "ratio2_future": {
+                        "type": "int",
+                        "min": 2,
+                        "max": 4,
+                        "constraint": "ratio2_future < ratio1_future"
                     }
                 },
-                "solution_logic": "Calculate current age of person2 using the ratio. Add years_future to person2's current age."
-            },
-            {
-                "template_id": "AB_PF_002",
-                "story_template": "{years_past} years ago, {person1}'s age was {past_age} years. {years_future} years from now, {person2}'s age will be {future_age} years. What is the sum of their current ages?",
-                "variables": {
-                    "person1": {
-                        "type": "text",
-                        "options": [
-                            "Rohan",
-                            "Pooja",
-                            "Vikram"
-                        ]
-                    },
-                    "person2": {
-                        "type": "text",
-                        "options": [
-                            "Meera",
-                            "Sagar",
-                            "Ananya"
-                        ]
-                    },
-                    "years_past": {
-                        "type": "int",
-                        "min": 5,
-                        "max": 15
-                    },
-                    "past_age": {
-                        "type": "int",
-                        "min": 20,
-                        "max": 40
-                    },
-                    "years_future": {
-                        "type": "int",
-                        "min": 5,
-                        "max": 15
-                    },
-                    "future_age": {
-                        "type": "int",
-                        "min": 30,
-                        "max": 70
-                    }
-                },
-                "solution_logic": "Calculate current age of person1 by adding years_past to past_age. Calculate current age of person2 by subtracting years_future from future_age. Sum their current ages."
+                "solution_logic": "Let 'y' be years. Set up equation: ({age1} + y) / ({age2} + y) = {ratio1_future} / {ratio2_future}. Solve for y."
             }
         ]
     },
     "variable_constraints": {
         "Time, Speed & Distance": {
-            "all_numerical_vars_positive": true,
-            "speed_max": 300,
-            "time_max": 24,
-            "distance_max": 1000
+            "speed": {
+                "min": 1,
+                "type": "positive"
+            },
+            "time": {
+                "min": 0.1,
+                "type": "positive"
+            },
+            "distance": {
+                "min": 0.1,
+                "type": "positive"
+            }
         },
         "Work & Time": {
-            "all_numerical_vars_positive": true,
-            "time_to_complete_task_min": 1,
-            "num_workers_min": 1,
-            "workers_leaving_less_than_total": true
+            "time_to_complete": {
+                "min": 1,
+                "type": "positive"
+            },
+            "efficiency": {
+                "min": 0.1,
+                "type": "positive"
+            }
         },
         "Pipes & Cisterns": {
-            "all_numerical_vars_positive": true,
-            "fill_time_min": 1,
-            "empty_time_min": 1,
-            "empty_rate_less_than_fill_rate_for_tank_to_fill": true
+            "fill_time": {
+                "min": 1,
+                "type": "positive"
+            },
+            "empty_time": {
+                "min": 1,
+                "type": "positive"
+            },
+            "flow_rate": {
+                "min": 0.01,
+                "type": "positive"
+            }
         },
         "Profit, Loss & Discount": {
-            "price_min": 0.01,
-            "percentage_range": "0-100 for profit/loss, >0 for discount",
-            "discount_sum_less_than_100_percent": true
+            "price": {
+                "min": 1,
+                "type": "positive"
+            },
+            "percentage": {
+                "min": 0,
+                "max": 100,
+                "type": "range"
+            }
         },
         "Mixtures & Ratio": {
-            "all_numerical_vars_positive": true,
-            "ratio_parts_min": 1,
-            "replaced_volume_less_than_total_volume": true,
-            "num_repetitions_min": 1
+            "volume": {
+                "min": 0.01,
+                "type": "positive"
+            },
+            "ratio_part": {
+                "min": 1,
+                "type": "positive_integer"
+            }
         },
         "Age-Based Problems": {
-            "all_numerical_vars_positive": true,
-            "age_min": 1,
-            "years_past_not_exceeding_current_age": true,
-            "ratio_parts_positive": true
+            "age": {
+                "min": 1,
+                "type": "positive_integer"
+            },
+            "years_change": {
+                "type": "integer"
+            }
         }
     },
     "formula_sets": {
         "Time, Speed & Distance": [
             "Distance = Speed * Time",
-            "Speed = Distance / Time",
-            "Time = Distance / Speed",
-            "Relative Speed (Same Direction) = S1 - S2 (if S1 > S2)",
-            "Relative Speed (Opposite Direction) = S1 + S2",
-            "Average Speed = Total Distance / Total Time"
+            "Average Speed = Total Distance / Total Time",
+            "Relative Speed (Same Direction) = |Speed1 - Speed2|",
+            "Relative Speed (Opposite Direction) = Speed1 + Speed2"
         ],
         "Work & Time": [
-            "Work Rate = 1 / Time Taken",
-            "Combined Work Rate = Sum of Individual Work Rates",
-            "Work Done = Work Rate * Time",
-            "Total Work Units = Number of Workers * Time Taken"
+            "Work Rate = 1 / Time",
+            "Total Work = Rate * Time",
+            "Combined Rate (A & B) = Rate_A + Rate_B"
         ],
         "Pipes & Cisterns": [
-            "Net Flow Rate = Sum(Inflow Rates) - Sum(Outflow Rates)",
-            "Time to Fill/Empty = Total Capacity / Net Flow Rate",
-            "Capacity = Flow Rate * Time"
+            "Net Fill Rate = (Inflow Rate - Outflow Rate)",
+            "Time to Fill = Total Volume / Net Fill Rate"
         ],
         "Profit, Loss & Discount": [
-            "Selling Price (Profit) = Cost Price * (1 + Profit%/100)",
-            "Selling Price (Loss) = Cost Price * (1 - Loss%/100)",
-            "Profit/Loss % = ((SP - CP) / CP) * 100",
-            "Selling Price (Discount) = Marked Price * (1 - Discount%/100)",
-            "Successive Discounts: Final Price = MP * (1 - D1/100) * (1 - D2/100)"
+            "Profit = SP - CP",
+            "Loss = CP - SP",
+            "Profit % = (Profit / CP) * 100",
+            "Loss % = (Loss / CP) * 100",
+            "SP = CP * (1 + Profit%/100)",
+            "SP = CP * (1 - Loss%/100)",
+            "SP = MP * (1 - Discount%/100)",
+            "Successive Discount: SP = MP * (1 - D1/100) * (1 - D2/100)"
         ],
         "Mixtures & Ratio": [
-            "Quantity of Component = (Ratio Part / Sum of Ratios) * Total Mixture",
-            "Replacement Formula: Final Quantity = Initial Quantity * (1 - Volume Replaced / Total Volume)^n",
-            "Alligation Rule for two mixtures"
+            "Ratio A:B means quantity of A / quantity of B = A/B",
+            "Quantity of A = Total Quantity * (A / (A+B))",
+            "Replacement: Final Quantity = Initial Quantity * (1 - (Replaced Volume / Total Volume))^n",
+            "Alligation Rule for weighted average"
         ],
         "Age-Based Problems": [
-            "Future Age = Current Age + Years",
-            "Past Age = Current Age - Years",
-            "Ratio x:y means x parts to y parts",
-            "Age Difference remains constant"
+            "Age_Future = Age_Present + Years",
+            "Age_Past = Age_Present - Years",
+            "Ratio Equations: (Age1 + x) / (Age2 + x) = Ratio1 / Ratio2"
         ]
     },
     "impossible_conditions": {
         "Time, Speed & Distance": [
             "Negative or zero time, speed, or distance.",
-            "A faster object taking longer to cover the same distance.",
-            "Relative speed calculation leading to division by zero for finite distance."
+            "Object speed exceeding physical limits (e.g., speed of light for common objects)."
         ],
         "Work & Time": [
             "Negative or zero time to complete a task.",
-            "Work rate being zero for a task to be completed.",
-            "Combined work rate being negative (tasks are undone)."
+            "Negative work efficiency."
         ],
         "Pipes & Cisterns": [
-            "Negative or zero filling/emptying time/rate.",
-            "Outflow rate greater than total inflow rate, but the tank is stated to fill.",
-            "A pipe filling and emptying simultaneously at the same rate for a net zero effect, but problem states filling."
+            "Negative or zero fill/empty times.",
+            "Total outflow rate exceeding total inflow rate when asking for tank to be filled (unless asking for time to empty)."
         ],
         "Profit, Loss & Discount": [
-            "Selling price or cost price being negative or zero (for actual transactions).",
-            "Discount percentage making the selling price negative.",
-            "Total successive discount exceeding 100% on a positive marked price."
+            "Negative cost price or selling price.",
+            "Percentage values outside the 0-100 range for discounts/profits/losses (unless specified otherwise for specific contexts like markup over 100%)."
         ],
         "Mixtures & Ratio": [
-            "Quantity of a component or total volume being negative or zero.",
-            "Ratio parts being negative or zero.",
-            "Volume replaced being greater than the total volume of the mixture."
+            "Negative or zero quantities/volumes in a mixture.",
+            "Ratios with zero or negative parts.",
+            "Adding negative quantities of a component."
         ],
         "Age-Based Problems": [
-            "Calculated age becoming zero or negative.",
-            "Age difference between two people changing over time.",
-            "A person's age decreasing in the future or increasing in the past."
+            "Negative or zero ages.",
+            "Contradictory age statements (e.g., A is older than B, but in future, B becomes older with current trend)."
         ]
     },
     "mcq_distractor_rules": [
-        "Arithmetic slips (e.g., addition instead of subtraction, multiplication errors).",
-        "Swapped values (e.g., using A's rate for B's rate).",
-        "Incorrect unit conversion (e.g., hours to minutes or km/hr to m/s without conversion).",
-        "Wrong percentage base (e.g., calculating profit/loss on SP instead of CP).",
-        "Incorrect application of relative speed (e.g., adding speeds for same direction).",
-        "Wrong ratio inversion or direct use of ratio for part/whole calculation.",
-        "Ignoring one component in combined work/flow problems (e.g., forgetting an emptying pipe).",
-        "Applying replacement formula incorrectly (e.g., wrong exponent or base).",
-        "Not accounting for time elapsed in age problems (e.g., ignoring 'X years ago' or 'in Y years').",
-        "Distractors based on partial calculations (e.g., 'work done' instead of 'remaining work').",
-        "Using simple interest instead of compound interest logic (if applicable, e.g., for growth).",
-        "Confusing 'total' with 'difference' (e.g., for sum of ages vs. difference)."
+        "Arithmetic slips (e.g., addition instead of subtraction, multiplication instead of division).",
+        "Swapped values (e.g., using CP as SP or vice-versa, using Time1 instead of Time2).",
+        "Incorrect percentage conversion (e.g., using 20 instead of 0.20 for 20%).",
+        "Wrong ratio interpretation (e.g., A:B used as B:A).",
+        "Incorrect relative speed calculation (e.g., adding speeds for same direction, subtracting for opposite).",
+        "Wrong mixture replacement formula application (e.g., power 'n' incorrect, or formula inverted).",
+        "Calculating for the wrong variable (e.g., asking for A's age, providing B's age).",
+        "Ignoring specific conditions (e.g., 'after 2 hours' or 'only one pipe opened for a duration').",
+        "Rounding errors to a different precision level."
     ]
 }

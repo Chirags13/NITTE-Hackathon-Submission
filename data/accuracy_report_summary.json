@@ -1,38 +1,42 @@
 {
-  "total_generated": 18,
-  "valid_questions": 3,
+  "total_generated": 57,
+  "valid_questions": 12,
   "invalid_questions": 0,
   "regenerations": 0,
-  "acceptance_rate_percent": 16.67,
+  "acceptance_rate_percent": 21.05,
   "domain_accuracy": {
     "Time, Speed & Distance": {
-      "valid": 1,
-      "total": 6
+      "valid": 4,
+      "total": 14
     },
     "Profit, Loss & Discount": {
       "valid": 1,
-      "total": 5
-    },
-    "Mixtures & Ratio": {
-      "valid": 1,
-      "total": 3
-    },
-    "Work & Time": {
-      "valid": 0,
-      "total": 3
+      "total": 10
     },
     "Pipes & Cisterns": {
+      "valid": 1,
+      "total": 7
+    },
+    "Mixtures & Ratio": {
+      "valid": 4,
+      "total": 15
+    },
+    "Work & Time": {
+      "valid": 2,
+      "total": 8
+    },
+    "Age-Based Problems": {
       "valid": 0,
-      "total": 1
+      "total": 3
     }
   },
   "difficulty_distribution": {
-    "easy": 0,
-    "medium": 2,
-    "hard": 1
+    "easy": 2,
+    "medium": 7,
+    "hard": 3
   },
   "solver_agreement": {
-    "matches": 3,
+    "matches": 12,
     "mismatches": 0
   }
 }
